@@ -1,0 +1,29 @@
+# ngrok traffic policy for tunneling local Ollama.
+#
+# Ollama rejects requests whose Host header isn't localhost/127.0.0.1/0.0.0.0
+# (a DNS-rebinding protection) -- ngrok forwards your tunnel domain as the
+# Host header by default, which Ollama then rejects with 403. This policy
+# rewrites the Host header to "localhost" before ngrok forwards the request,
+# so Ollama accepts it.
+#
+# Usage:
+#   ngrok http 11434 --url https://YOUR-DOMAIN.ngrok-free.app --traffic-policy-file ollama.yaml
+#
+# (Run this from the same machine Ollama is running on.)
+
+on_http_request:
+  - actions:
+      - type: add-headers
+        config:
+          headers:
+            host: localhost
+
+  # Optional: uncomment to require HTTP Basic Auth on every request to this
+  # tunnel -- recommended if this will stay running for more than a quick
+  # test, since Ollama itself has no authentication of its own.
+  # - type: basic-auth
+  #   config:
+  #     realm: ollama-tunnel
+  #     credentials:
+  #       - someuser:somepassword
+  #     enforce: true

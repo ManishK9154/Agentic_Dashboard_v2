@@ -1,0 +1,19 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# generated data
+data/*.duckdb
+data/*.duckdb.wal
+logs/*.duckdb
+logs/*.duckdb.wal
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# os
+.DS_Store

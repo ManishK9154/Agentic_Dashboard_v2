@@ -1,0 +1,5327 @@
+name: AGENTIC_DASHBOARD
+tables:
+  - name: CALL_CENTER
+    description: The table contains records of call center locations and their organizational attributes. Each record represents a single call center and includes details about its operational status, physical characteristics such as size and staffing, as well as marketing and organizational classifications including division and company affiliations.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: CALL_CENTER
+    dimensions:
+      - name: CC_CALL_CENTER_ID
+        description: Unique identifier assigned to each call center.
+        expr: CC_CALL_CENTER_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAAEAAAAAAA
+          - AAAAAAAABAAAAAAA
+          - AAAAAAAACAAAAAAA
+      - name: CC_CALL_CENTER_SK
+        description: Surrogate key uniquely identifying each call center record.
+        expr: CC_CALL_CENTER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '34'
+          - '3'
+      - name: CC_CITY
+        description: The city where the call center is located.
+        expr: CC_CITY
+        data_type: VARCHAR(60)
+        sample_values:
+          - Pleasant Hill
+          - Harmony
+          - Liberty
+      - name: CC_CLASS
+        description: The classification or size category of the call center.
+        expr: CC_CLASS
+        data_type: VARCHAR(50)
+        sample_values:
+          - large
+          - medium
+          - small
+      - name: CC_CLOSED_DATE_SK
+        description: Surrogate key referencing the date when the call center was closed.
+        expr: CC_CLOSED_DATE_SK
+        data_type: NUMBER(38,0)
+      - name: CC_COMPANY
+        description: The company identifier associated with a call center.
+        expr: CC_COMPANY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '6'
+          - '2'
+          - '1'
+      - name: CC_COMPANY_NAME
+        description: The name of the company associated with the call center.
+        expr: CC_COMPANY_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - able
+          - cally
+          - ought
+      - name: CC_COUNTRY
+        description: The country associated with the call center.
+        expr: CC_COUNTRY
+        data_type: VARCHAR(20)
+        sample_values:
+          - United States
+      - name: CC_COUNTY
+        description: The county in which the call center is located.
+        expr: CC_COUNTY
+        data_type: VARCHAR(30)
+        sample_values:
+          - Terry County
+          - Mesa County
+          - Jefferson Davis Parish
+      - name: CC_DIVISION
+        description: The division identifier associated with a call center.
+        expr: CC_DIVISION
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '5'
+          - '3'
+          - '1'
+      - name: CC_DIVISION_NAME
+        description: The name of the division associated with the call center.
+        expr: CC_DIVISION_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - ought
+          - pri
+          - anti
+      - name: CC_EMPLOYEES
+        description: The total number of employees at the call center.
+        expr: CC_EMPLOYEES
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '477682935'
+          - '698330137'
+          - '538411932'
+      - name: CC_HOURS
+        description: The operating hours of the call center.
+        expr: CC_HOURS
+        data_type: VARCHAR(20)
+        sample_values:
+          - 8AM-4PM
+          - 8AM-8AM
+          - 8AM-12AM
+      - name: CC_MANAGER
+        description: The name of the manager responsible for the call center.
+        expr: CC_MANAGER
+        data_type: VARCHAR(40)
+        sample_values:
+          - Felipe Perkins
+          - Mark Hightower
+          - Richard James
+      - name: CC_MARKET_MANAGER
+        description: The name of the market manager responsible for the call center.
+        expr: CC_MARKET_MANAGER
+        data_type: VARCHAR(40)
+        sample_values:
+          - Julius Tran
+          - Frank Schwartz
+          - Julius Durham
+      - name: CC_MKT_CLASS
+        description: The marketing classification or category assigned to the call center.
+        expr: CC_MKT_CLASS
+        data_type: VARCHAR(50)
+        sample_values:
+          - Japanese, low opportunities might perm
+          - A bit narrow forms matter animals. Consist
+          - Wrong troops shall work sometimes in a opti
+      - name: CC_MKT_DESC
+        description: Marketing description associated with the call center.
+        expr: CC_MKT_DESC
+        data_type: VARCHAR(100)
+        sample_values:
+          - Rich groups catch longer other fears; future,
+          - Officially golden glasses would n
+          - Completely electrical names will s
+      - name: CC_MKT_ID
+        description: The marketing identifier associated with a call center.
+        expr: CC_MKT_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '5'
+          - '6'
+      - name: CC_NAME
+        description: The name of the call center.
+        expr: CC_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - Mid Atlantic
+          - North Midwest
+          - NY Metro
+      - name: CC_OPEN_DATE_SK
+        description: The surrogate key referencing the date when the call center was opened.
+        expr: CC_OPEN_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450952'
+          - '2450806'
+          - '2451063'
+      - name: CC_SQ_FT
+        description: The square footage of the call center.
+        expr: CC_SQ_FT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '-1924990540'
+          - '-2050274463'
+          - '1217957442'
+      - name: CC_STATE
+        description: The state where the call center is located.
+        expr: CC_STATE
+        data_type: VARCHAR(2)
+        sample_values:
+          - LA
+          - IL
+          - FL
+      - name: CC_STREET_NAME
+        description: The street name associated with the call center's address.
+        expr: CC_STREET_NAME
+        data_type: VARCHAR(60)
+        sample_values:
+          - Center Hill
+          - 'Sycamore '
+          - Ash Hill
+      - name: CC_STREET_NUMBER
+        description: The street number of the call center's address.
+        expr: CC_STREET_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - '463'
+          - '759'
+          - '984'
+      - name: CC_STREET_TYPE
+        description: The street type component of the call center's street address.
+        expr: CC_STREET_TYPE
+        data_type: VARCHAR(15)
+        sample_values:
+          - Way
+          - Boulevard
+          - RD
+      - name: CC_SUITE_NUMBER
+        description: The suite number associated with the call center's address.
+        expr: CC_SUITE_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - Suite 50
+          - Suite U
+          - Suite 70
+      - name: CC_ZIP
+        description: The zip code associated with the call center location.
+        expr: CC_ZIP
+        data_type: VARCHAR(10)
+        sample_values:
+          - '73451'
+          - '19275'
+          - '73604'
+    time_dimensions:
+      - name: CC_REC_END_DATE
+        description: The date on which a call center record ends.
+        expr: CC_REC_END_DATE
+        data_type: DATE
+        sample_values:
+          - '2000-12-31'
+          - '2000-01-01'
+      - name: CC_REC_START_DATE
+        description: The date on which a call center record became active or was first recorded.
+        expr: CC_REC_START_DATE
+        data_type: DATE
+        sample_values:
+          - '1998-01-01'
+          - '2001-01-01'
+          - '2000-01-02'
+    primary_key:
+      columns:
+        - CC_CALL_CENTER_SK
+    foreign_keys:
+      - fkey_columns:
+          - CC_CLOSED_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - CC_OPEN_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+  - name: CATALOG_PAGE
+    description: The table contains records of catalog pages used in retail or marketing operations. Each record represents a single catalog page and includes details about the associated department, catalog and page numbering, active date range, and page classification type.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: CATALOG_PAGE
+    dimensions:
+      - name: CP_CATALOG_NUMBER
+        description: The catalog number associated with a catalog page.
+        expr: CP_CATALOG_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '3'
+      - name: CP_CATALOG_PAGE_ID
+        description: Unique identifier for a catalog page.
+        expr: CP_CATALOG_PAGE_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAADAAAAAAA
+          - AAAAAAAAPLAAAAAA
+          - AAAAAAAANCAAAAAA
+      - name: CP_CATALOG_PAGE_NUMBER
+        description: The page number of the catalog page.
+        expr: CP_CATALOG_PAGE_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3'
+          - '58'
+          - '252'
+      - name: CP_CATALOG_PAGE_SK
+        description: The surrogate key uniquely identifying each catalog page record.
+        expr: CP_CATALOG_PAGE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '104'
+          - '213'
+          - '1'
+      - name: CP_DEPARTMENT
+        description: The department associated with the catalog page.
+        expr: CP_DEPARTMENT
+        data_type: VARCHAR(50)
+        sample_values:
+          - DEPARTMENT
+      - name: CP_DESCRIPTION
+        description: A brief descriptive text associated with a catalog page.
+        expr: CP_DESCRIPTION
+        data_type: VARCHAR(100)
+        sample_values:
+          - Times could not address disabled indians. Effectively public ports c
+          - Quickly industrial trousers remember poor, practica
+          - In general basic characters welcome. Clearly lively friends conv
+      - name: CP_END_DATE_SK
+        description: The surrogate key referencing the end date of the catalog page.
+        expr: CP_END_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450996'
+          - '2451389'
+      - name: CP_START_DATE_SK
+        description: The surrogate key referencing the start date of the catalog page.
+        expr: CP_START_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2451845'
+          - '2450815'
+          - '2451635'
+      - name: CP_TYPE
+        description: The type or frequency of the catalog page publication.
+        expr: CP_TYPE
+        data_type: VARCHAR(100)
+        sample_values:
+          - bi-annual
+          - quarterly
+    primary_key:
+      columns:
+        - CP_CATALOG_PAGE_SK
+    foreign_keys:
+      - fkey_columns:
+          - CP_END_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - CP_START_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+  - name: CATALOG_RETURNS
+    description: The table contains records of catalog return transactions, capturing details about items returned by customers. Each record represents a single return event and includes information about the refunded and returning customers, associated call center, catalog page, shipping, and warehouse details, as well as financial details such as return quantity, amount, and tax.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: CATALOG_RETURNS
+    dimensions:
+      - name: CR_CALL_CENTER_SK
+        description: Surrogate key identifying the call center associated with a catalog return.
+        expr: CR_CALL_CENTER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '28'
+          - '41'
+          - '21'
+      - name: CR_CATALOG_PAGE_SK
+        description: Surrogate key identifying the catalog page associated with a catalog return.
+        expr: CR_CATALOG_PAGE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '27176'
+          - '29247'
+          - '29767'
+      - name: CR_ITEM_SK
+        description: Surrogate key identifying the item associated with a catalog return.
+        expr: CR_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '234719'
+          - '197555'
+          - '352682'
+      - name: CR_ORDER_NUMBER
+        description: The order number associated with a catalog return.
+        expr: CR_ORDER_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1568701353'
+          - '1423089083'
+          - '1577927993'
+      - name: CR_REASON_SK
+        description: Surrogate key identifying the reason associated with a catalog return.
+        expr: CR_REASON_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '62'
+          - '53'
+          - '50'
+      - name: CR_REFUNDED_ADDR_SK
+        description: Surrogate key referencing the address associated with the refunded customer in a catalog return transaction.
+        expr: CR_REFUNDED_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '185971'
+          - '10362047'
+          - '17480140'
+      - name: CR_REFUNDED_CDEMO_SK
+        description: Surrogate key referencing the customer demographic profile of the refunded customer.
+        expr: CR_REFUNDED_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '878462'
+          - '1747951'
+          - '149632'
+      - name: CR_REFUNDED_CUSTOMER_SK
+        description: The surrogate key identifying the customer who received the refund.
+        expr: CR_REFUNDED_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '34006407'
+          - '39860573'
+          - '16242209'
+      - name: CR_REFUNDED_HDEMO_SK
+        description: Surrogate key referencing the household demographic profile of the customer who received the catalog return refund.
+        expr: CR_REFUNDED_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '6554'
+          - '3167'
+          - '5886'
+      - name: CR_RETURN_QUANTITY
+        description: The quantity of items returned in a catalog return transaction.
+        expr: CR_RETURN_QUANTITY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '80'
+          - '1'
+          - '13'
+      - name: CR_RETURNED_DATE_SK
+        description: The surrogate key referencing the date on which the catalog return was made.
+        expr: CR_RETURNED_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2452112'
+          - '2452665'
+          - '2452664'
+      - name: CR_RETURNED_TIME_SK
+        description: Surrogate key referencing the time of day when the catalog return transaction occurred.
+        expr: CR_RETURNED_TIME_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '42766'
+          - '14925'
+          - '67883'
+      - name: CR_RETURNING_ADDR_SK
+        description: The surrogate key identifying the address of the customer returning the catalog item.
+        expr: CR_RETURNING_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3750374'
+          - '31521233'
+          - '22544231'
+      - name: CR_RETURNING_CDEMO_SK
+        description: The surrogate key identifying the customer demographic profile of the customer returning the catalog item.
+        expr: CR_RETURNING_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '32707'
+          - '1645355'
+          - '780937'
+      - name: CR_RETURNING_CUSTOMER_SK
+        description: Surrogate key identifying the customer who is returning the catalog item.
+        expr: CR_RETURNING_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '6399718'
+          - '47039367'
+          - '62464144'
+      - name: CR_RETURNING_HDEMO_SK
+        description: Surrogate key linking to the household demographic profile of the customer returning the catalog item.
+        expr: CR_RETURNING_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3092'
+          - '3816'
+          - '4792'
+      - name: CR_SHIP_MODE_SK
+        description: Surrogate key identifying the shipping mode used for the catalog return.
+        expr: CR_SHIP_MODE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '5'
+          - '19'
+          - '20'
+      - name: CR_WAREHOUSE_SK
+        description: Surrogate key identifying the warehouse associated with a catalog return.
+        expr: CR_WAREHOUSE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '14'
+          - '20'
+          - '2'
+    facts:
+      - name: CR_REFUNDED_CASH
+        description: The amount of cash refunded to the customer as part of a catalog return.
+        expr: CR_REFUNDED_CASH
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '480.95'
+          - '51.89'
+          - '267.84'
+      - name: CR_RETURN_AMOUNT
+        description: The monetary amount refunded to the customer for a catalog return.
+        expr: CR_RETURN_AMOUNT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1648.96'
+          - '2998.50'
+          - '10.40'
+      - name: CR_RETURN_AMT_INC_TAX
+        description: The total return amount including tax for a catalog return transaction.
+        expr: CR_RETURN_AMT_INC_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1568.67'
+          - '357.70'
+          - '184.51'
+      - name: CR_RETURN_SHIP_COST
+        description: The shipping cost associated with a catalog return.
+        expr: CR_RETURN_SHIP_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '52.89'
+          - '223.95'
+          - '683.40'
+      - name: CR_RETURN_TAX
+        description: The tax amount applied to a catalog return transaction.
+        expr: CR_RETURN_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '37.71'
+          - '52.86'
+          - '214.09'
+      - name: CR_REVERSED_CHARGE
+        description: The reversed charge amount associated with a catalog return.
+        expr: CR_REVERSED_CHARGE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2787.96'
+          - '148.49'
+          - '235.31'
+      - name: CR_STORE_CREDIT
+        description: The amount of store credit issued to a customer as part of a catalog return.
+        expr: CR_STORE_CREDIT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '7.46'
+          - '86.57'
+          - '56.76'
+    metrics:
+      - name: CR_RETURN_SHIP_COST
+        synonyms:
+          - return shipping cost
+        description: The shipping cost associated with a catalog return.
+        expr: avg(CR_RETURN_SHIP_COST)
+        access_modifier: public_access
+      - name: CR_RETURN_TAX
+        synonyms:
+          - return tax
+        description: The tax amount associated with a catalog return.
+        expr: avg(CR_RETURN_TAX)
+        access_modifier: public_access
+      - name: CR_REFUNDED_CASH
+        synonyms:
+          - refunded cash
+        description: The amount of cash refunded to a customer as part of a catalog return.
+        expr: sum(CR_REFUNDED_CASH)
+        access_modifier: public_access
+      - name: CR_RETURN_AMOUNT
+        synonyms:
+          - return amount
+        description: The amount returned by a customer in a catalog return transaction, excluding tax.
+        expr: sum(CR_RETURN_AMOUNT)
+        access_modifier: public_access
+      - name: CR_RETURN_AMT_INC_TAX
+        synonyms:
+          - return amount including tax
+        description: The amount returned by a customer in a catalog return transaction, including tax.
+        expr: sum(CR_RETURN_AMT_INC_TAX)
+        access_modifier: public_access
+      - name: CR_REVERSED_CHARGE
+        synonyms:
+          - reversed charge
+        description: The reversed charge amount associated with a catalog return.
+        expr: sum(CR_REVERSED_CHARGE)
+        access_modifier: public_access
+      - name: CR_STORE_CREDIT
+        synonyms:
+          - store credit
+        description: The amount of store credit issued to a customer as part of a catalog return.
+        expr: sum(CR_STORE_CREDIT)
+        access_modifier: public_access
+      - name: CR_RETURN_QUANTITY
+        synonyms:
+          - units returned, quantity returned
+        description: The number of units returned in a catalog return transaction.
+        expr: sum(CR_RETURN_QUANTITY)
+        access_modifier: public_access
+    primary_key:
+      columns:
+        - CR_ITEM_SK
+        - CR_ORDER_NUMBER
+    foreign_keys:
+      - fkey_columns:
+          - CR_CALL_CENTER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CALL_CENTER
+        pkey_columns:
+          - CC_CALL_CENTER_SK
+      - fkey_columns:
+          - CR_CATALOG_PAGE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CATALOG_PAGE
+        pkey_columns:
+          - CP_CATALOG_PAGE_SK
+      - fkey_columns:
+          - CR_ITEM_SK
+          - CR_ORDER_NUMBER
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CATALOG_SALES
+        pkey_columns:
+          - CS_ITEM_SK
+          - CS_ORDER_NUMBER
+      - fkey_columns:
+          - CR_REFUNDED_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - CR_RETURNING_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - CR_RETURNING_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - CR_REFUNDED_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - CR_RETURNING_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - CR_REFUNDED_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - CR_RETURNED_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - CR_RETURNING_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - CR_REFUNDED_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - CR_ITEM_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: ITEM
+        pkey_columns:
+          - I_ITEM_SK
+      - fkey_columns:
+          - CR_REASON_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: REASON
+        pkey_columns:
+          - R_REASON_SK
+      - fkey_columns:
+          - CR_SHIP_MODE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: SHIP_MODE
+        pkey_columns:
+          - SM_SHIP_MODE_SK
+      - fkey_columns:
+          - CR_RETURNED_TIME_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: TIME_DIM
+        pkey_columns:
+          - T_TIME_SK
+      - fkey_columns:
+          - CR_WAREHOUSE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: WAREHOUSE
+        pkey_columns:
+          - W_WAREHOUSE_SK
+  - name: CATALOG_SALES
+    description: The table contains records for catalog sales Channel transactions, capturing details about individual orders. Each record represents a single sale and includes references to billing and shipping customer details, associated addresses, items purchased, and fulfillment details such as call center, shipping mode, warehouse, and catalog page.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: CATALOG_SALES
+    dimensions:
+      - name: CS_BILL_ADDR_SK
+        description: Surrogate key referencing the billing address associated with a catalog sale.
+        expr: CS_BILL_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '14040132'
+          - '5299252'
+          - '20808346'
+      - name: CS_BILL_CDEMO_SK
+        description: The surrogate key referencing the customer demographic profile of the billing customer.
+        expr: CS_BILL_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1876969'
+          - '1779275'
+      - name: CS_BILL_CUSTOMER_SK
+        description: The surrogate key identifying the billing customer associated with a catalog sale.
+        expr: CS_BILL_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2338927'
+          - '64513892'
+          - '27248024'
+      - name: CS_BILL_HDEMO_SK
+        description: The surrogate key linking to the household demographic profile of the billing customer.
+        expr: CS_BILL_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '6210'
+          - '290'
+          - '4318'
+      - name: CS_CALL_CENTER_SK
+        description: The surrogate key identifying the call center associated with a catalog sale.
+        expr: CS_CALL_CENTER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '40'
+          - '34'
+          - '36'
+      - name: CS_CATALOG_PAGE_SK
+        description: The surrogate key identifying the catalog page associated with a catalog sales transaction.
+        expr: CS_CATALOG_PAGE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '13870'
+          - '3353'
+          - '20504'
+      - name: CS_ITEM_SK
+        description: The surrogate key identifying the item associated with a catalog sale.
+        expr: CS_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '388106'
+          - '232087'
+          - '47825'
+      - name: CS_ORDER_NUMBER
+        description: The unique identifier assigned to each catalog sales order.
+        expr: CS_ORDER_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1400806720'
+          - '1401180827'
+          - '1400891198'
+      - name: CS_PROMO_SK
+        description: The surrogate key linking catalog sales records to a promotion.
+        expr: CS_PROMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1412'
+          - '1704'
+          - '1892'
+      - name: CS_QUANTITY
+        description: The quantity of items purchased in a catalog sales transaction.
+        expr: CS_QUANTITY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '58'
+          - '29'
+          - '48'
+      - name: CS_SHIP_ADDR_SK
+        description: The surrogate key referencing the shipping address associated with a catalog sale.
+        expr: CS_SHIP_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '19771803'
+          - '2055118'
+          - '26144538'
+      - name: CS_SHIP_CDEMO_SK
+        description: The surrogate key referencing the customer demographic profile of the individual to whom the catalog sale was shipped.
+        expr: CS_SHIP_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '917570'
+          - '1323435'
+          - '761058'
+      - name: CS_SHIP_CUSTOMER_SK
+        description: The surrogate key identifying the customer to whom the catalog sale order was shipped.
+        expr: CS_SHIP_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1286531'
+          - '37202672'
+          - '14419974'
+      - name: CS_SHIP_DATE_SK
+        description: The surrogate key representing the date on which the catalog sale order was shipped.
+        expr: CS_SHIP_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2451915'
+          - '2451985'
+          - '2451975'
+      - name: CS_SHIP_HDEMO_SK
+        description: Surrogate key referencing the household demographic profile associated with the ship-to customer in a catalog sales transaction.
+        expr: CS_SHIP_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '290'
+          - '4871'
+      - name: CS_SHIP_MODE_SK
+        description: Surrogate key identifying the shipping mode used for a catalog sale.
+        expr: CS_SHIP_MODE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '8'
+          - '19'
+      - name: CS_SOLD_DATE_SK
+        description: The surrogate key identifying the date on which the catalog sale was made.
+        expr: CS_SOLD_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2451903'
+          - '2451885'
+          - '2452505'
+      - name: CS_SOLD_TIME_SK
+        description: The surrogate key linking to the time dimension representing when the catalog sale was made.
+        expr: CS_SOLD_TIME_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '17890'
+          - '79131'
+          - '72033'
+      - name: CS_WAREHOUSE_SK
+        description: Surrogate key identifying the warehouse associated with a catalog sale.
+        expr: CS_WAREHOUSE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '11'
+          - '7'
+          - '17'
+    metrics:
+      - name: CS_COUPON_AMT
+        synonyms:
+          - coupons
+        description: The discount amount applied to a catalog sale through the use of a coupon.
+        expr: avg(CS_COUPON_AMT)
+        access_modifier: public_access
+      - name: CS_EXT_DISCOUNT_AMT
+        synonyms:
+          - discount
+        description: The extended discount amount applied to catalog sales line items.
+        expr: avg(CS_EXT_DISCOUNT_AMT)
+        access_modifier: public_access
+      - name: CS_EXT_LIST_PRICE
+        synonyms:
+          - Extended list price
+        description: The extended list price for items in a catalog sale.
+        expr: avg(CS_EXT_LIST_PRICE)
+        access_modifier: public_access
+      - name: CS_EXT_SALES_PRICE
+        synonyms:
+          - Sale Price
+        description: The extended sales price for items in a catalog sale.
+        expr: avg(CS_EXT_SALES_PRICE)
+        access_modifier: public_access
+      - name: CS_EXT_SHIP_COST
+        synonyms:
+          - Extending Shipping Cost
+        description: The extended shipping cost for catalog sales transactions.
+        expr: avg(CS_EXT_SHIP_COST)
+        access_modifier: public_access
+      - name: CS_EXT_TAX
+        synonyms:
+          - Extended Tax
+        description: The extended tax amount applied to a catalog sales transaction.
+        expr: avg(CS_EXT_TAX)
+        access_modifier: public_access
+      - name: CS_EXT_WHOLESALE_COST
+        synonyms:
+          - Extended Wholesale Cost
+        description: The extended wholesale cost of items in a catalog sales transaction.
+        expr: avg(CS_EXT_WHOLESALE_COST)
+        access_modifier: public_access
+      - name: CS_LIST_PRICE
+        synonyms:
+          - List Price
+        description: The listed price of an item in a catalog sale.
+        expr: avg(CS_LIST_PRICE)
+        access_modifier: public_access
+      - name: CS_NET_PAID
+        synonyms:
+          - Net Amount Paid
+        description: The net amount paid by the customer for a catalog sale.
+        expr: sum(CS_NET_PAID)
+        access_modifier: public_access
+      - name: CS_NET_PAID_INC_SHIP
+        description: The net amount paid for a catalog sale including shipping costs.
+        expr: sum(CS_NET_PAID_INC_SHIP)
+        access_modifier: public_access
+      - name: CS_NET_PAID_INC_SHIP_TAX
+        description: The net amount paid for a catalog sale including both shipping and tax.
+        expr: sum(CS_NET_PAID_INC_SHIP_TAX)
+        access_modifier: public_access
+      - name: CS_NET_PAID_INC_TAX
+        description: The net amount paid for catalog sales items including tax.
+        expr: sum(CS_NET_PAID_INC_TAX)
+        access_modifier: public_access
+      - name: CS_NET_PROFIT
+        description: The net profit from catalog sales transactions.
+        expr: sum(CS_NET_PROFIT)
+        access_modifier: public_access
+      - name: CS_SALES_PRICE
+        description: The sale price of an item in a catalog sales transaction.
+        expr: avg(CS_SALES_PRICE)
+        access_modifier: public_access
+      - name: CS_WHOLESALE_COST
+        description: The wholesale cost of items sold through catalog sales.
+        expr: avg(CS_WHOLESALE_COST)
+        access_modifier: public_access
+    primary_key:
+      columns:
+        - CS_ITEM_SK
+        - CS_ORDER_NUMBER
+    foreign_keys:
+      - fkey_columns:
+          - CS_CALL_CENTER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CALL_CENTER
+        pkey_columns:
+          - CC_CALL_CENTER_SK
+      - fkey_columns:
+          - CS_CATALOG_PAGE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CATALOG_PAGE
+        pkey_columns:
+          - CP_CATALOG_PAGE_SK
+      - fkey_columns:
+          - CS_BILL_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - CS_SHIP_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - CS_SHIP_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - CS_BILL_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - CS_SHIP_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - CS_BILL_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - CS_SHIP_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - CS_SOLD_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - CS_SHIP_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - CS_BILL_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - CS_ITEM_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: ITEM
+        pkey_columns:
+          - I_ITEM_SK
+      - fkey_columns:
+          - CS_PROMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: PROMOTION
+        pkey_columns:
+          - P_PROMO_SK
+      - fkey_columns:
+          - CS_SHIP_MODE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: SHIP_MODE
+        pkey_columns:
+          - SM_SHIP_MODE_SK
+      - fkey_columns:
+          - CS_SOLD_TIME_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: TIME_DIM
+        pkey_columns:
+          - T_TIME_SK
+      - fkey_columns:
+          - CS_WAREHOUSE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: WAREHOUSE
+        pkey_columns:
+          - W_WAREHOUSE_SK
+  - name: CUSTOMER
+    description: The table contains records of individual customers. Each record represents a single customer and includes personal details such as name, contact information, birth date and country, as well as account-related attributes including preferred customer status, login credentials, and references to their current demographic profile and address.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: CUSTOMER
+    dimensions:
+      - name: C_BIRTH_COUNTRY
+        description: The country in which the customer was born.
+        expr: C_BIRTH_COUNTRY
+        data_type: VARCHAR(20)
+        sample_values:
+          - AUSTRIA
+          - BANGLADESH
+          - ALAND ISLANDS
+      - name: C_BIRTH_DAY
+        description: The day of the month on which the customer was born.
+        expr: C_BIRTH_DAY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '25'
+          - '12'
+          - '7'
+      - name: C_BIRTH_MONTH
+        description: The birth month of the customer represented as a numeric value.
+        expr: C_BIRTH_MONTH
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '8'
+          - '4'
+          - '5'
+      - name: C_BIRTH_YEAR
+        description: The birth year of the customer.
+        expr: C_BIRTH_YEAR
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1969'
+          - '1967'
+          - '1951'
+      - name: C_CURRENT_ADDR_SK
+        description: The surrogate key referencing the customer's current address.
+        expr: C_CURRENT_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '24456912'
+          - '3242386'
+          - '7211501'
+      - name: C_CURRENT_CDEMO_SK
+        description: The surrogate key linking the customer to their current demographic profile.
+        expr: C_CURRENT_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '174414'
+          - '1726392'
+          - '1375234'
+      - name: C_CURRENT_HDEMO_SK
+        description: The surrogate key linking the customer to their current household demographic profile.
+        expr: C_CURRENT_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '5451'
+          - '6843'
+          - '5753'
+      - name: C_CUSTOMER_ID
+        description: Unique identifier assigned to each customer.
+        expr: C_CUSTOMER_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAAJMLEDMBA
+          - AAAAAAAAGKLEDMBA
+          - AAAAAAAAMMLEDMBA
+      - name: C_CUSTOMER_SK
+        description: The surrogate key uniquely identifying each customer record.
+        expr: C_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '49770706'
+          - '49770873'
+          - '49770698'
+      - name: C_EMAIL_ADDRESS
+        description: Email address of the customer.
+        expr: C_EMAIL_ADDRESS
+        data_type: VARCHAR(50)
+        sample_values:
+          - Terrence.Mckenzie@mlXcJSHS.edu
+          - Carolyn.Wynne@cHLV6tlreeQy.edu
+          - Rafael.Hamilton@Xo49M.com
+      - name: C_FIRST_NAME
+        description: The first name of the customer.
+        expr: C_FIRST_NAME
+        data_type: VARCHAR(20)
+        sample_values:
+          - Jackelyn
+          - Burton
+          - Earle
+      - name: C_FIRST_SALES_DATE_SK
+        description: The surrogate key referencing the date of the customer's first sales transaction.
+        expr: C_FIRST_SALES_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450800'
+          - '2451987'
+          - '2452511'
+      - name: C_FIRST_SHIPTO_DATE_SK
+        description: The surrogate key representing the date of the customer's first ship-to date.
+        expr: C_FIRST_SHIPTO_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2449881'
+          - '2449603'
+          - '2450075'
+      - name: C_LAST_NAME
+        description: The last name of the customer.
+        expr: C_LAST_NAME
+        data_type: VARCHAR(30)
+        sample_values:
+          - Simpkins
+          - Sargent
+          - Cheung
+      - name: C_LAST_REVIEW_DATE
+        description: The date of the customer's most recent review.
+        expr: C_LAST_REVIEW_DATE
+        data_type: VARCHAR(10)
+        sample_values:
+          - '2452506'
+          - '2452617'
+          - '2452390'
+      - name: C_LOGIN
+        description: A column holding data of type VARCHAR(13).
+        expr: C_LOGIN
+        data_type: VARCHAR(13)
+      - name: C_PREFERRED_CUST_FLAG
+        description: Flag indicating whether the customer is a preferred customer.
+        expr: C_PREFERRED_CUST_FLAG
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'Y'
+          - 'N'
+      - name: C_SALUTATION
+        description: The salutation or honorific title used to address a customer.
+        expr: C_SALUTATION
+        data_type: VARCHAR(10)
+        sample_values:
+          - Sir
+          - Mrs.
+    primary_key:
+      columns:
+        - C_CUSTOMER_SK
+    foreign_keys:
+      - fkey_columns:
+          - C_CURRENT_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - C_CURRENT_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - C_FIRST_SALES_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - C_FIRST_SHIPTO_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - C_CURRENT_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+  - name: CUSTOMER_ADDRESS
+    description: The table contains records of customer addresses. Each record represents a unique address and includes details about the street, city, county, state, zip code, and country, as well as the GMT offset and location type associated with the address.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: CUSTOMER_ADDRESS
+    dimensions:
+      - name: CA_ADDRESS_ID
+        description: Unique identifier for a customer address record.
+        expr: CA_ADDRESS_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAAOKDENBBA
+          - AAAAAAAAALDENBBA
+          - AAAAAAAABPHOFIBA
+      - name: CA_ADDRESS_SK
+        description: Surrogate key uniquely identifying each customer address record.
+        expr: CA_ADDRESS_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '18835993'
+          - '18836043'
+          - '18836042'
+      - name: CA_CITY
+        description: The city associated with a customer's address.
+        expr: CA_CITY
+        data_type: VARCHAR(60)
+        sample_values:
+          - Point Pleasant
+          - Stringtown
+          - Sulphur Springs
+      - name: CA_COUNTRY
+        description: The country associated with the customer's address.
+        expr: CA_COUNTRY
+        data_type: VARCHAR(20)
+        sample_values:
+          - United States
+      - name: CA_COUNTY
+        description: The county associated with a customer's address.
+        expr: CA_COUNTY
+        data_type: VARCHAR(30)
+        sample_values:
+          - Summit County
+          - Chautauqua County
+          - Eau Claire County
+      - name: CA_LOCATION_TYPE
+        description: The type of location associated with the customer's address.
+        expr: CA_LOCATION_TYPE
+        data_type: VARCHAR(20)
+        sample_values:
+          - single family
+          - apartment
+      - name: CA_STATE
+        description: The two-letter United States state abbreviation associated with a customer's address.
+        expr: CA_STATE
+        data_type: VARCHAR(2)
+        sample_values:
+          - KS
+          - TX
+          - OH
+      - name: CA_STREET_NAME
+        description: The street name component of a customer's address.
+        expr: CA_STREET_NAME
+        data_type: VARCHAR(60)
+        sample_values:
+          - Maple Pine
+          - Seventh Fifth
+          - Walnut Davis
+      - name: CA_STREET_NUMBER
+        description: The street number component of a customer's address.
+        expr: CA_STREET_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - '417'
+          - '386'
+          - '581'
+      - name: CA_STREET_TYPE
+        description: The street type designation of a customer's address.
+        expr: CA_STREET_TYPE
+        data_type: VARCHAR(15)
+        sample_values:
+          - ST
+          - Ct.
+          - Blvd
+      - name: CA_SUITE_NUMBER
+        description: The suite number associated with a customer's address.
+        expr: CA_SUITE_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - Suite 370
+          - Suite N
+          - Suite Y
+      - name: CA_ZIP
+        description: The zip code associated with a customer's address.
+        expr: CA_ZIP
+        data_type: VARCHAR(10)
+        sample_values:
+          - '68721'
+          - '54466'
+          - '60069'
+    facts:
+      - name: CA_GMT_OFFSET
+        description: The GMT (Greenwich Mean Time) offset for the customer's address.
+        expr: CA_GMT_OFFSET
+        data_type: NUMBER(5,2)
+        access_modifier: public_access
+        sample_values:
+          - '-10.00'
+          - '-8.00'
+    primary_key:
+      columns:
+        - CA_ADDRESS_SK
+  - name: CUSTOMER_DEMOGRAPHICS
+    description: The table contains records of customer demographic profiles. Each record captures personal and financial characteristics of a customer, including gender, marital status, education level, credit rating, estimated purchase behavior, and dependent information.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: CUSTOMER_DEMOGRAPHICS
+    dimensions:
+      - name: CD_CREDIT_RATING
+        description: The credit rating classification of a customer.
+        expr: CD_CREDIT_RATING
+        data_type: VARCHAR(10)
+        sample_values:
+          - Low Risk
+          - High Risk
+          - Good
+      - name: CD_DEMO_SK
+        description: Surrogate key uniquely identifying each customer demographics record.
+        expr: CD_DEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '173'
+          - '65'
+          - '139'
+      - name: CD_DEP_COLLEGE_COUNT
+        description: The number of college-age dependents associated with a customer demographic profile.
+        expr: CD_DEP_COLLEGE_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '2'
+          - '0'
+      - name: CD_DEP_COUNT
+        description: The total number of dependents associated with a customer demographic record.
+        expr: CD_DEP_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '0'
+          - '2'
+          - '1'
+      - name: CD_DEP_EMPLOYED_COUNT
+        description: The number of dependents who are employed associated with a customer demographic record.
+        expr: CD_DEP_EMPLOYED_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '0'
+          - '2'
+      - name: CD_EDUCATION_STATUS
+        description: The education level or status of the customer.
+        expr: CD_EDUCATION_STATUS
+        data_type: VARCHAR(20)
+        sample_values:
+          - Primary
+          - Secondary
+          - College
+      - name: CD_GENDER
+        description: The gender of the customer demographic record.
+        expr: CD_GENDER
+        data_type: VARCHAR(1)
+        sample_values:
+          - M
+          - F
+      - name: CD_MARITAL_STATUS
+        description: The marital status of the customer.
+        expr: CD_MARITAL_STATUS
+        data_type: VARCHAR(1)
+        sample_values:
+          - M
+          - S
+          - D
+      - name: CD_PURCHASE_ESTIMATE
+        description: The customer's estimated annual purchase amount.
+        expr: CD_PURCHASE_ESTIMATE
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '500'
+          - '1000'
+          - '1500'
+    primary_key:
+      columns:
+        - CD_DEMO_SK
+  - name: DATE_DIM
+    description: The table contains a date dimension reference, mapping individual calendar dates to a wide range of temporal attributes. Each record represents a single date and includes standard calendar breakdowns such as day, week, month, quarter, and year, as well as fiscal calendar equivalents and indicators for holidays, weekends, and proximity to holidays.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: DATE_DIM
+    dimensions:
+      - name: D_CURRENT_DAY
+        description: Indicator of whether the date corresponds to the current day.
+        expr: D_CURRENT_DAY
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: D_CURRENT_MONTH
+        description: Indicator of whether the date falls within the current month.
+        expr: D_CURRENT_MONTH
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+          - 'Y'
+      - name: D_CURRENT_QUARTER
+        description: Indicator of whether the date falls within the current quarter.
+        expr: D_CURRENT_QUARTER
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+          - 'Y'
+      - name: D_CURRENT_WEEK
+        description: Indicator of whether the date falls within the current week.
+        expr: D_CURRENT_WEEK
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: D_CURRENT_YEAR
+        description: Indicator of whether the date falls within the current year.
+        expr: D_CURRENT_YEAR
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+          - 'Y'
+      - name: D_DATE_ID
+        description: Unique identifier for a date dimension record.
+        expr: D_DATE_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAAAMJNECAA
+          - AAAAAAAALFKNECAA
+          - AAAAAAAAPKJNECAA
+      - name: D_DATE_SK
+        description: Surrogate key uniquely identifying each date record in the date dimension.
+        expr: D_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2415076'
+          - '2415084'
+          - '2415085'
+      - name: D_DAY_NAME
+        description: The full name of the day of the week.
+        expr: D_DAY_NAME
+        data_type: VARCHAR(9)
+        sample_values:
+          - Monday
+          - Tuesday
+          - Wednesday
+      - name: D_DOM
+        description: The day of the month within a date dimension record.
+        expr: D_DOM
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '4'
+          - '22'
+      - name: D_DOW
+        description: The day of the week associated with a date in the date dimension.
+        expr: D_DOW
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '4'
+          - '3'
+      - name: D_FIRST_DOM
+        description: The date key corresponding to the first day of the month for a given date in the date dimension.
+        expr: D_FIRST_DOM
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2417850'
+          - '2421261'
+          - '2423268'
+      - name: D_FOLLOWING_HOLIDAY
+        description: Indicates whether the date falls on the day following a holiday.
+        expr: D_FOLLOWING_HOLIDAY
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+          - 'Y'
+      - name: D_FY_QUARTER_SEQ
+        description: Sequential number identifying the fiscal year quarter.
+        expr: D_FY_QUARTER_SEQ
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3'
+          - '2'
+          - '1'
+      - name: D_FY_WEEK_SEQ
+        description: The sequential week number within the fiscal year.
+        expr: D_FY_WEEK_SEQ
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '17'
+          - '3'
+      - name: D_FY_YEAR
+        description: The fiscal year associated with a date dimension record.
+        expr: D_FY_YEAR
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1901'
+          - '1900'
+          - '1902'
+      - name: D_HOLIDAY
+        description: Indicates whether the date falls on a public holiday.
+        expr: D_HOLIDAY
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'Y'
+          - 'N'
+      - name: D_LAST_DOM
+        description: The date key corresponding to the last day of the month for a given date dimension record.
+        expr: D_LAST_DOM
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2422628'
+          - '2422627'
+          - '2435226'
+      - name: D_MONTH_SEQ
+        description: A sequential number representing the month within the date dimension.
+        expr: D_MONTH_SEQ
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '0'
+          - '1'
+          - '2'
+      - name: D_MOY
+        description: The month of year associated with the date dimension record.
+        expr: D_MOY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3'
+          - '1'
+          - '9'
+      - name: D_QOY
+        description: The quarter of the year associated with a date dimension record.
+        expr: D_QOY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '3'
+          - '2'
+      - name: D_QUARTER_NAME
+        description: The fiscal quarter and year combination represented as a year followed by a quarter identifier.
+        expr: D_QUARTER_NAME
+        data_type: VARCHAR(6)
+        sample_values:
+          - 1900Q2
+          - 1900Q1
+          - 1900Q3
+      - name: D_QUARTER_SEQ
+        description: Sequential number identifying a quarter within the date dimension.
+        expr: D_QUARTER_SEQ
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '3'
+          - '1'
+      - name: D_SAME_DAY_LQ
+        description: The date key representing the same day of the previous last quarter.
+        expr: D_SAME_DAY_LQ
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2414932'
+          - '2414930'
+          - '2415139'
+      - name: D_SAME_DAY_LY
+        description: The date key representing the same day in the prior year.
+        expr: D_SAME_DAY_LY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2414658'
+          - '2414659'
+          - '2414768'
+      - name: D_WEEK_SEQ
+        description: The sequential week number used to identify a specific week in the date dimension.
+        expr: D_WEEK_SEQ
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '2'
+          - '3'
+      - name: D_WEEKEND
+        description: Indicates whether the date falls on a weekend.
+        expr: D_WEEKEND
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'Y'
+          - 'N'
+      - name: D_YEAR
+        description: The calendar year associated with a date dimension record.
+        expr: D_YEAR
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1900'
+          - '1901'
+          - '1902'
+    time_dimensions:
+      - name: D_DATE
+        description: Dates associated with entries in the date dimension table.
+        expr: D_DATE
+        data_type: DATE
+        sample_values:
+          - '1900-01-03'
+          - '1900-02-04'
+          - '1900-04-15'
+    primary_key:
+      columns:
+        - D_DATE_SK
+  - name: HOUSEHOLD_DEMOGRAPHICS
+    description: The table contains records of household demographic profiles. Each record captures key household characteristics including income band classification, purchasing potential, number of dependents, and vehicle ownership count.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: HOUSEHOLD_DEMOGRAPHICS
+    dimensions:
+      - name: HD_BUY_POTENTIAL
+        description: The potential buying power range of a household.
+        expr: HD_BUY_POTENTIAL
+        data_type: VARCHAR(15)
+        sample_values:
+          - 501-1000
+          - 0-500
+          - 1001-5000
+      - name: HD_DEMO_SK
+        description: Surrogate key uniquely identifying each household demographics record.
+        expr: HD_DEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3'
+          - '55'
+          - '9'
+      - name: HD_DEP_COUNT
+        description: The number of dependents associated with a household.
+        expr: HD_DEP_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '0'
+          - '1'
+          - '2'
+      - name: HD_INCOME_BAND_SK
+        description: Surrogate key referencing the income band associated with a household demographic record.
+        expr: HD_INCOME_BAND_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '4'
+          - '3'
+      - name: HD_VEHICLE_COUNT
+        description: The number of vehicles associated with a household demographic record.
+        expr: HD_VEHICLE_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '2'
+          - '3'
+    primary_key:
+      columns:
+        - HD_DEMO_SK
+  - name: INCOME_BAND
+    description: The table contains records of income band classifications. Each record defines a distinct income range, specified by lower and upper boundary values.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: INCOME_BAND
+    dimensions:
+      - name: IB_INCOME_BAND_SK
+        description: Surrogate key uniquely identifying each income band record.
+        expr: IB_INCOME_BAND_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '1'
+          - '3'
+      - name: IB_LOWER_BOUND
+        description: The lower bound of an income band range.
+        expr: IB_LOWER_BOUND
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '10001'
+          - '0'
+          - '20001'
+      - name: IB_UPPER_BOUND
+        description: The upper bound of an income band range.
+        expr: IB_UPPER_BOUND
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '30000'
+          - '10000'
+          - '20000'
+    primary_key:
+      columns:
+        - IB_INCOME_BAND_SK
+  - name: ITEM
+    description: The table contains records of retail items available in a product catalog. Each record describes a single item and includes details about its classification hierarchy (category, class, and brand), manufacturer, and physical attributes such as size, color, units, and container type, along with pricing information at both retail and wholesale levels.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: ITEM
+    dimensions:
+      - name: I_BRAND
+        description: The brand name associated with an item.
+        expr: I_BRAND
+        data_type: VARCHAR(50)
+        sample_values:
+          - 'brandbrand #4'
+          - 'namelessunivamalg #1'
+          - 'importoamalgamalg #7'
+      - name: I_BRAND_ID
+        description: Numeric identifier associated with a brand of an item.
+        expr: I_BRAND_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '6004007'
+          - '6008003'
+          - '9011007'
+      - name: I_CATEGORY
+        description: The category to which an item belongs.
+        expr: I_CATEGORY
+        data_type: VARCHAR(50)
+        sample_values:
+          - Home
+          - Jewelry
+      - name: I_CATEGORY_ID
+        description: The numeric identifier assigned to the category of an item.
+        expr: I_CATEGORY_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '5'
+          - '1'
+          - '7'
+      - name: I_CLASS
+        description: The class or category classification of an item.
+        expr: I_CLASS
+        data_type: VARCHAR(50)
+        sample_values:
+          - automotive
+          - business
+          - pools
+      - name: I_CLASS_ID
+        description: The identifier assigned to the class category of an item.
+        expr: I_CLASS_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '6'
+          - '14'
+          - '2'
+      - name: I_COLOR
+        description: The color of the item.
+        expr: I_COLOR
+        data_type: VARCHAR(20)
+        sample_values:
+          - honeydew
+          - navy
+          - spring
+      - name: I_CONTAINER
+        description: The container type associated with an item.
+        expr: I_CONTAINER
+        data_type: VARCHAR(10)
+        sample_values:
+          - Unknown
+      - name: I_FORMULATION
+        description: The formulation or composition identifier associated with an item.
+        expr: I_FORMULATION
+        data_type: VARCHAR(20)
+        sample_values:
+          - 5699550200steel50660
+          - 257040843sienna42006
+          - 55412011052purple010
+      - name: I_ITEM_DESC
+        description: Descriptive text providing details about an item.
+        expr: I_ITEM_DESC
+        data_type: VARCHAR(200)
+        sample_values:
+          - Sensitive requirements will not supply all intelligent effects. U
+          - Almost similar meetings shall not bother very. Good, democratic premises join again long common bars
+          - Other villages sign right. Rules should
+      - name: I_ITEM_ID
+        description: Unique identifier assigned to each item.
+        expr: I_ITEM_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAAEFKHDAAA
+          - AAAAAAAADFKLFAAA
+          - AAAAAAAAEHLLFAAA
+      - name: I_ITEM_SK
+        description: The surrogate key uniquely identifying each item record.
+        expr: I_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '147796'
+          - '148892'
+          - '149851'
+      - name: I_MANAGER_ID
+        description: The identifier of the manager associated with the item.
+        expr: I_MANAGER_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '53'
+          - '30'
+          - '33'
+      - name: I_MANUFACT
+        description: The name of the manufacturer associated with the item.
+        expr: I_MANUFACT
+        data_type: VARCHAR(50)
+        sample_values:
+          - barableable
+          - priablepri
+          - eingoughtpri
+      - name: I_MANUFACT_ID
+        description: The manufacturer identifier associated with each item.
+        expr: I_MANUFACT_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '103'
+          - '54'
+          - '69'
+      - name: I_PRODUCT_NAME
+        description: The name of the product item.
+        expr: I_PRODUCT_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - ableantin stationableable
+          - n steingeingoughtbarpri
+          - eingeseoughtablebarpri
+      - name: I_SIZE
+        description: The size classification of an item.
+        expr: I_SIZE
+        data_type: VARCHAR(20)
+        sample_values:
+          - extra large
+          - medium
+          - petite
+      - name: I_UNITS
+        description: The unit of measurement used for an item.
+        expr: I_UNITS
+        data_type: VARCHAR(10)
+        sample_values:
+          - Gross
+          - Case
+          - Lb
+    time_dimensions:
+      - name: I_REC_END_DATE
+        description: The date on which an item's record became inactive or expired.
+        expr: I_REC_END_DATE
+        data_type: DATE
+        sample_values:
+          - '2000-10-26'
+          - '1999-10-27'
+      - name: I_REC_START_DATE
+        description: The date when the item record became active or was first recorded.
+        expr: I_REC_START_DATE
+        data_type: DATE
+        sample_values:
+          - '2000-10-27'
+          - '1997-10-27'
+          - '1999-10-28'
+    facts:
+      - name: I_CURRENT_PRICE
+        description: The current price of the item.
+        expr: I_CURRENT_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1.65'
+          - '9.56'
+          - '8.42'
+      - name: I_WHOLESALE_COST
+        description: The wholesale cost of an item.
+        expr: I_WHOLESALE_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '3.39'
+          - '7.63'
+          - '1.23'
+    primary_key:
+      columns:
+        - I_ITEM_SK
+  - name: PROMOTION
+    description: The table contains records of promotional campaigns, including their duration, associated items, and costs. Each record represents a single promotion and includes details about the channels used to distribute the promotion (such as direct mail, email, catalog, TV, radio, press, events, and demos), as well as its purpose and whether a discount is active.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: PROMOTION
+    dimensions:
+      - name: P_CHANNEL_CATALOG
+        description: Indicates whether the promotion was distributed through a catalog channel.
+        expr: P_CHANNEL_CATALOG
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_CHANNEL_DEMO
+        description: Indicates whether the promotion was distributed through a demographic-targeted channel.
+        expr: P_CHANNEL_DEMO
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_CHANNEL_DETAILS
+        description: Detailed description of the promotional channel used in a promotion.
+        expr: P_CHANNEL_DETAILS
+        data_type: VARCHAR(100)
+        sample_values:
+          - Also only times would come right to the obse
+          - 'Good decades take. Proper, black unions must not '
+          - Others matter serious catego
+      - name: P_CHANNEL_DMAIL
+        description: Flag indicating whether direct mail was used as a channel for the promotion.
+        expr: P_CHANNEL_DMAIL
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'Y'
+          - 'N'
+      - name: P_CHANNEL_EMAIL
+        description: Indicates whether email was used as a channel for the promotion.
+        expr: P_CHANNEL_EMAIL
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_CHANNEL_EVENT
+        description: Indicates whether an event-based channel was used for the promotion.
+        expr: P_CHANNEL_EVENT
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_CHANNEL_PRESS
+        description: Indicates whether the promotion was distributed through press channels.
+        expr: P_CHANNEL_PRESS
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_CHANNEL_RADIO
+        description: Indicates whether the promotion was distributed through a radio channel.
+        expr: P_CHANNEL_RADIO
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_CHANNEL_TV
+        description: Indicates whether a promotion was distributed through a television channel.
+        expr: P_CHANNEL_TV
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_DISCOUNT_ACTIVE
+        description: Indicates whether a discount is currently active for a promotion.
+        expr: P_DISCOUNT_ACTIVE
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+      - name: P_END_DATE_SK
+        description: The surrogate key referencing the end date of the promotion.
+        expr: P_END_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450150'
+          - '2450673'
+          - '2450712'
+      - name: P_ITEM_SK
+        description: The surrogate key identifying the item associated with the promotion.
+        expr: P_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '376022'
+          - '92410'
+          - '67508'
+      - name: P_PROMO_ID
+        description: Unique identifier assigned to each promotion.
+        expr: P_PROMO_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAADAAAAAAA
+          - AAAAAAAAKMAAAAAA
+          - AAAAAAAACAAAAAAA
+      - name: P_PROMO_NAME
+        description: The name of the promotion.
+        expr: P_PROMO_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - ought
+          - able
+          - pri
+      - name: P_PROMO_SK
+        description: Surrogate key uniquely identifying each promotion record.
+        expr: P_PROMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '180'
+          - '137'
+          - '229'
+      - name: P_PURPOSE
+        description: The purpose or intent of the promotion.
+        expr: P_PURPOSE
+        data_type: VARCHAR(15)
+        sample_values:
+          - Unknown
+      - name: P_RESPONSE_TARGET
+        description: The target response group for a promotion.
+        expr: P_RESPONSE_TARGET
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+      - name: P_START_DATE_SK
+        description: The surrogate key referencing the start date of the promotion.
+        expr: P_START_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450423'
+          - '2450646'
+          - '2450420'
+    facts:
+      - name: P_COST
+        description: The total cost associated with a promotion.
+        expr: P_COST
+        data_type: NUMBER(15,2)
+        access_modifier: public_access
+        sample_values:
+          - '1000.00'
+    primary_key:
+      columns:
+        - P_PROMO_SK
+    foreign_keys:
+      - fkey_columns:
+          - P_END_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - P_START_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - P_ITEM_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: ITEM
+        pkey_columns:
+          - I_ITEM_SK
+  - name: REASON
+    description: The table contains records of predefined reason codes and their descriptions. Each record represents a single reason entry, identified by a unique key and code, along with a human-readable description.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: REASON
+    dimensions:
+      - name: R_REASON_DESC
+        description: The description or explanation of the reason associated with a return or complaint.
+        expr: R_REASON_DESC
+        data_type: VARCHAR(100)
+        sample_values:
+          - Stopped working
+          - Found a better price in a store
+          - Package was damaged
+      - name: R_REASON_ID
+        description: Unique identifier for each reason record.
+        expr: R_REASON_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAAHAAAAAAA
+          - AAAAAAAADAAAAAAA
+          - AAAAAAAABAAAAAAA
+      - name: R_REASON_SK
+        description: Surrogate key uniquely identifying each reason record.
+        expr: R_REASON_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '3'
+          - '1'
+    primary_key:
+      columns:
+        - R_REASON_SK
+  - name: SHIP_MODE
+    description: The table contains records of shipping modes used for order fulfillment. Each record describes a distinct shipping option, including its type, carrier, and associated contract information.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: SHIP_MODE
+    dimensions:
+      - name: SM_CARRIER
+        description: The name of the shipping carrier associated with the ship mode.
+        expr: SM_CARRIER
+        data_type: VARCHAR(20)
+        sample_values:
+          - UPS
+          - FEDEX
+          - AIRBORNE
+      - name: SM_CODE
+        description: The code identifying the shipping mode used for delivery.
+        expr: SM_CODE
+        data_type: VARCHAR(10)
+        sample_values:
+          - AIR
+          - SEA
+          - SURFACE
+      - name: SM_CONTRACT
+        description: The contract identifier associated with a shipping mode.
+        expr: SM_CONTRACT
+        data_type: VARCHAR(20)
+        sample_values:
+          - fop0bcSd91J26IVpR
+          - 6Hzzp4JkzjqD8MGXLCDa
+          - hGoF18SLDDPBj
+      - name: SM_SHIP_MODE_ID
+        description: Unique identifier for each shipping mode.
+        expr: SM_SHIP_MODE_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAABAAAAAAA
+          - AAAAAAAACAAAAAAA
+          - AAAAAAAADAAAAAAA
+      - name: SM_SHIP_MODE_SK
+        description: Surrogate key uniquely identifying each shipping mode record.
+        expr: SM_SHIP_MODE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '1'
+          - '3'
+      - name: SM_TYPE
+        description: The type or category of the shipping mode.
+        expr: SM_TYPE
+        data_type: VARCHAR(30)
+        sample_values:
+          - EXPRESS
+          - OVERNIGHT
+          - NEXT DAY
+    primary_key:
+      columns:
+        - SM_SHIP_MODE_SK
+  - name: STORE
+    description: The table contains records of retail store locations and their associated attributes. Each record represents a single store and includes details about its physical location, operational characteristics such as hours and employee count, and organizational hierarchy including market, division, and company affiliations.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: STORE
+    dimensions:
+      - name: S_CITY
+        description: The city where the store is located.
+        expr: S_CITY
+        data_type: VARCHAR(60)
+        sample_values:
+          - Centerville
+          - Oakdale
+          - Corinth
+      - name: S_CLOSED_DATE_SK
+        description: The surrogate key referencing the date when the store was closed.
+        expr: S_CLOSED_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450856'
+          - '2451168'
+          - '2451078'
+      - name: S_COMPANY_ID
+        description: The identifier associated with the company that owns or operates the store.
+        expr: S_COMPANY_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+      - name: S_COMPANY_NAME
+        description: The name of the company associated with the store.
+        expr: S_COMPANY_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - Unknown
+      - name: S_COUNTRY
+        description: The country where the store is located.
+        expr: S_COUNTRY
+        data_type: VARCHAR(20)
+        sample_values:
+          - United States
+      - name: S_COUNTY
+        description: The county where the store is located.
+        expr: S_COUNTY
+        data_type: VARCHAR(30)
+        sample_values:
+          - Pulaski County
+          - Sumner County
+          - Fairfield County
+      - name: S_DIVISION_ID
+        description: The unique identifier for the division associated with the store.
+        expr: S_DIVISION_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+      - name: S_DIVISION_NAME
+        description: The name of the division associated with the store.
+        expr: S_DIVISION_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - Unknown
+      - name: S_FLOOR_SPACE
+        description: The floor space of the store measured in square units.
+        expr: S_FLOOR_SPACE
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '7557959'
+          - '7091314'
+          - '6818663'
+      - name: S_GEOGRAPHY_CLASS
+        description: The geographic classification of the store.
+        expr: S_GEOGRAPHY_CLASS
+        data_type: VARCHAR(100)
+        sample_values:
+          - Unknown
+      - name: S_HOURS
+        description: The operating hours of the store.
+        expr: S_HOURS
+        data_type: VARCHAR(20)
+        sample_values:
+          - 8AM-12AM
+          - 8AM-8AM
+          - 8AM-4PM
+      - name: S_MANAGER
+        description: The name of the store manager.
+        expr: S_MANAGER
+        data_type: VARCHAR(40)
+        sample_values:
+          - Curt Dennis
+          - Edwin Adams
+          - William Ward
+      - name: S_MARKET_DESC
+        description: A brief description of the store's market area.
+        expr: S_MARKET_DESC
+        data_type: VARCHAR(100)
+        sample_values:
+          - Ever only facilities must speak just. Heavy, o
+          - Fingers may not conside
+      - name: S_MARKET_ID
+        description: The market identifier associated with the store.
+        expr: S_MARKET_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '7'
+          - '2'
+          - '8'
+      - name: S_MARKET_MANAGER
+        description: The name of the manager responsible for the market associated with the store.
+        expr: S_MARKET_MANAGER
+        data_type: VARCHAR(40)
+        sample_values:
+          - David Lamontagne
+          - Sanford Mcmillan
+          - Michael Wilson
+      - name: S_NUMBER_EMPLOYEES
+        description: The number of employees working at the store.
+        expr: S_NUMBER_EMPLOYEES
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '218'
+          - '245'
+          - '236'
+      - name: S_STATE
+        description: The United States state in which the store is located.
+        expr: S_STATE
+        data_type: VARCHAR(2)
+        sample_values:
+          - NM
+          - NJ
+          - KY
+      - name: S_STORE_ID
+        description: Unique identifier assigned to each store.
+        expr: S_STORE_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAABAAAAAAA
+          - AAAAAAAAEHAAAAAA
+          - AAAAAAAABGAAAAAA
+      - name: S_STORE_NAME
+        description: The name of the store.
+        expr: S_STORE_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - able
+          - ought
+          - ese
+      - name: S_STORE_SK
+        description: The surrogate key uniquely identifying each store record.
+        expr: S_STORE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '16'
+          - '35'
+          - '44'
+      - name: S_STREET_NAME
+        description: The name of the street associated with the store's address.
+        expr: S_STREET_NAME
+        data_type: VARCHAR(60)
+        sample_values:
+          - Park First
+          - Locust Oak
+          - 'Spring '
+      - name: S_STREET_NUMBER
+        description: The street number component of the store's address.
+        expr: S_STREET_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - '724'
+          - '934'
+          - '27'
+      - name: S_STREET_TYPE
+        description: The type of street associated with the store's address.
+        expr: S_STREET_TYPE
+        data_type: VARCHAR(15)
+        sample_values:
+          - Wy
+          - Road
+          - Cir.
+      - name: S_SUITE_NUMBER
+        description: The suite number associated with the store's address.
+        expr: S_SUITE_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - Suite N
+          - Suite 110
+          - Suite 360
+      - name: S_ZIP
+        description: The zip code associated with the store's location.
+        expr: S_ZIP
+        data_type: VARCHAR(10)
+        sample_values:
+          - '55709'
+          - '32477'
+          - '66475'
+    time_dimensions:
+      - name: S_REC_END_DATE
+        description: The date on which the store record became inactive or expired.
+        expr: S_REC_END_DATE
+        data_type: DATE
+        sample_values:
+          - '2000-03-12'
+          - '1999-03-13'
+      - name: S_REC_START_DATE
+        description: The date when the store record became active.
+        expr: S_REC_START_DATE
+        data_type: DATE
+        sample_values:
+          - '2000-03-13'
+          - '1999-03-14'
+    facts:
+      - name: S_GMT_OFFSET
+        description: The offset from Greenwich Mean Time (GMT) for the store's time zone.
+        expr: S_GMT_OFFSET
+        data_type: NUMBER(5,2)
+        access_modifier: public_access
+        sample_values:
+          - '-7.00'
+          - '-6.00'
+          - '-5.00'
+      - name: S_TAX_PRECENTAGE
+        description: The tax percentage rate applicable to the store.
+        expr: S_TAX_PRECENTAGE
+        data_type: NUMBER(5,2)
+        access_modifier: public_access
+        sample_values:
+          - '0.03'
+          - '0.01'
+          - '0.08'
+    primary_key:
+      columns:
+        - S_STORE_SK
+    foreign_keys:
+      - fkey_columns:
+          - S_CLOSED_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+  - name: STORE_RETURNS
+    description: The table contains records of product returns processed at retail store locations. Each record represents a single return transaction and includes details about the customer, item, store, and return reason, as well as financial details such as return amounts, taxes, fees, shipping costs, and refund methods including cash, reversed charges, and store credit.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: STORE_RETURNS
+    dimensions:
+      - name: SR_ADDR_SK
+        description: Surrogate key referencing the address associated with a store return.
+        expr: SR_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '17027813'
+          - '1978433'
+          - '11543764'
+      - name: SR_CDEMO_SK
+        description: Surrogate key referencing the customer demographic profile associated with a store return transaction.
+        expr: SR_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '423413'
+          - '1640321'
+          - '1620094'
+      - name: SR_CUSTOMER_SK
+        description: Surrogate key identifying the customer associated with a store return.
+        expr: SR_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '35031975'
+          - '9682146'
+          - '58335175'
+      - name: SR_HDEMO_SK
+        description: Surrogate key referencing the household demographic associated with the store return transaction.
+        expr: SR_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1105'
+          - '2626'
+          - '2399'
+      - name: SR_ITEM_SK
+        description: Surrogate key identifying the item associated with a store return.
+        expr: SR_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '114684'
+          - '368947'
+          - '138087'
+      - name: SR_REASON_SK
+        description: Surrogate key identifying the reason for a store return.
+        expr: SR_REASON_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '20'
+          - '50'
+          - '69'
+      - name: SR_RETURN_QUANTITY
+        description: The quantity of items returned in a store return transaction.
+        expr: SR_RETURN_QUANTITY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '27'
+          - '10'
+          - '71'
+      - name: SR_RETURN_TIME_SK
+        description: Surrogate key referencing the time at which the store return transaction occurred.
+        expr: SR_RETURN_TIME_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '40276'
+          - '53704'
+          - '40381'
+      - name: SR_RETURNED_DATE_SK
+        description: The surrogate key referencing the date on which the store return was made.
+        expr: SR_RETURNED_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2451981'
+          - '2451999'
+          - '2451975'
+      - name: SR_STORE_SK
+        description: The surrogate key identifying the store associated with a return transaction.
+        expr: SR_STORE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '394'
+          - '175'
+          - '67'
+      - name: SR_TICKET_NUMBER
+        description: The ticket number associated with a store return transaction.
+        expr: SR_TICKET_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1878904336'
+          - '861542160'
+          - '1250469900'
+    facts:
+      - name: SR_FEE
+        description: The fee charged to the customer associated with a store return transaction.
+        expr: SR_FEE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '75.40'
+          - '15.05'
+          - '30.64'
+      - name: SR_NET_LOSS
+        description: The net loss amount associated with a store return transaction.
+        expr: SR_NET_LOSS
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '385.05'
+          - '84.89'
+      - name: SR_REFUNDED_CASH
+        description: The amount of cash refunded to a customer as part of a store return transaction.
+        expr: SR_REFUNDED_CASH
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '9.37'
+          - '271.78'
+          - '437.25'
+      - name: SR_RETURN_AMT
+        description: The monetary amount associated with a store return transaction.
+        expr: SR_RETURN_AMT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '188.34'
+          - '243.48'
+      - name: SR_RETURN_AMT_INC_TAX
+        description: The total return amount including tax for store returns.
+        expr: SR_RETURN_AMT_INC_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '67.19'
+          - '338.49'
+          - '447.02'
+      - name: SR_RETURN_SHIP_COST
+        description: The shipping cost associated with a store return.
+        expr: SR_RETURN_SHIP_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '92.34'
+          - '382.85'
+          - '109.32'
+      - name: SR_RETURN_TAX
+        description: The tax amount applied to a store return transaction.
+        expr: SR_RETURN_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '51.49'
+          - '6.40'
+      - name: SR_REVERSED_CHARGE
+        description: The reversed charge amount associated with a store return transaction.
+        expr: SR_REVERSED_CHARGE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '30.57'
+          - '56.33'
+          - '0.26'
+      - name: SR_STORE_CREDIT
+        description: The amount of store credit issued to a customer as part of a store return transaction.
+        expr: SR_STORE_CREDIT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1273.79'
+          - '8.12'
+          - '0.79'
+    metrics:
+      - name: SR_FEE
+        synonyms:
+          - return fee
+        description: The processing fee associated with a store return.
+        expr: avg(SR_FEE)
+        access_modifier: public_access
+      - name: SR_RETURN_SHIP_COST
+        synonyms:
+          - return shipping cost
+        description: The shipping cost associated with a store return.
+        expr: avg(SR_RETURN_SHIP_COST)
+        access_modifier: public_access
+      - name: SR_RETURN_TAX
+        synonyms:
+          - return tax
+        description: The tax amount associated with a store return.
+        expr: avg(SR_RETURN_TAX)
+        access_modifier: public_access
+      - name: SR_NET_LOSS
+        synonyms:
+          - net loss
+        description: The net loss incurred by the business from a store return.
+        expr: sum(SR_NET_LOSS)
+        access_modifier: public_access
+      - name: SR_REFUNDED_CASH
+        synonyms:
+          - refunded cash
+        description: The amount of cash refunded to a customer as part of a store return.
+        expr: sum(SR_REFUNDED_CASH)
+        access_modifier: public_access
+      - name: SR_RETURN_AMT
+        synonyms:
+          - return amount
+        description: The amount returned by a customer in a store return transaction, excluding tax.
+        expr: sum(SR_RETURN_AMT)
+        access_modifier: public_access
+      - name: SR_RETURN_AMT_INC_TAX
+        synonyms:
+          - return amount including tax
+        description: The amount returned by a customer in a store return transaction, including tax.
+        expr: sum(SR_RETURN_AMT_INC_TAX)
+        access_modifier: public_access
+      - name: SR_REVERSED_CHARGE
+        synonyms:
+          - reversed charge
+        description: The reversed charge amount associated with a store return.
+        expr: sum(SR_REVERSED_CHARGE)
+        access_modifier: public_access
+      - name: SR_STORE_CREDIT
+        synonyms:
+          - store credit
+        description: The amount of store credit issued to a customer as part of a store return.
+        expr: sum(SR_STORE_CREDIT)
+        access_modifier: public_access
+      - name: SR_RETURN_QUANTITY
+        synonyms:
+          - units returned, quantity returned
+        description: The number of units returned in a store return transaction.
+        expr: sum(SR_RETURN_QUANTITY)
+        access_modifier: public_access
+    primary_key:
+      columns:
+        - SR_ITEM_SK
+        - SR_TICKET_NUMBER
+    foreign_keys:
+      - fkey_columns:
+          - SR_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - SR_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - SR_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - SR_RETURNED_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - SR_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - SR_ITEM_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: ITEM
+        pkey_columns:
+          - I_ITEM_SK
+      - fkey_columns:
+          - SR_REASON_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: REASON
+        pkey_columns:
+          - R_REASON_SK
+      - fkey_columns:
+          - SR_STORE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: STORE
+        pkey_columns:
+          - S_STORE_SK
+      - fkey_columns:
+          - SR_ITEM_SK
+          - SR_TICKET_NUMBER
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: STORE_SALES
+        pkey_columns:
+          - SS_ITEM_SK
+          - SS_TICKET_NUMBER
+      - fkey_columns:
+          - SR_RETURN_TIME_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: TIME_DIM
+        pkey_columns:
+          - T_TIME_SK
+  - name: STORE_SALES
+    description: The table contains records of individual sales for store channel transactions. Each record represents a single line item sold, identified by a ticket number, and includes details about the item, customer, store, and applicable promotion. Financial details such as pricing, discounts, taxes, and coupon amounts are also captured for each transaction.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: STORE_SALES
+    dimensions:
+      - name: SS_ADDR_SK
+        description: Surrogate key referencing the customer's address associated with a store sale.
+        expr: SS_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '18388360'
+          - '27461692'
+          - '11427562'
+      - name: SS_CDEMO_SK
+        description: The surrogate key linking to the customer demographic dimension for the store sales transaction.
+        expr: SS_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1085274'
+          - '1459467'
+          - '204604'
+      - name: SS_CUSTOMER_SK
+        description: Surrogate key identifying the customer associated with a store sale.
+        expr: SS_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '63445558'
+          - '54740574'
+          - '7660440'
+      - name: SS_HDEMO_SK
+        description: Surrogate key referencing the household demographic associated with a store sale.
+        expr: SS_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '4667'
+          - '3823'
+          - '6107'
+      - name: SS_ITEM_SK
+        description: The surrogate key identifying the item involved in a store sale.
+        expr: SS_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '115465'
+          - '284077'
+          - '364453'
+      - name: SS_PROMO_SK
+        description: The surrogate key linking store sales records to a promotion.
+        expr: SS_PROMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1237'
+          - '1645'
+          - '1130'
+      - name: SS_QUANTITY
+        description: The quantity of items purchased in a store sales transaction.
+        expr: SS_QUANTITY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '91'
+          - '12'
+          - '40'
+      - name: SS_SOLD_DATE_SK
+        description: The surrogate key identifying the date on which a store sale was made.
+        expr: SS_SOLD_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2451168'
+          - '2452570'
+          - '2451157'
+      - name: SS_SOLD_TIME_SK
+        description: The surrogate key linking to the time dimension to identify when the store sale transaction occurred.
+        expr: SS_SOLD_TIME_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '67205'
+          - '53109'
+          - '34166'
+      - name: SS_STORE_SK
+        description: The surrogate key identifying the store associated with a sales transaction.
+        expr: SS_STORE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1100'
+          - '85'
+          - '704'
+      - name: SS_TICKET_NUMBER
+        description: The ticket number associated with a store sales transaction.
+        expr: SS_TICKET_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '511201976'
+          - '731169811'
+          - '1164967942'
+    facts:
+      - name: SS_COUPON_AMT
+        description: The coupon amount applied to a store sale transaction.
+        expr: SS_COUPON_AMT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '0.00'
+          - '93.23'
+          - '596.14'
+      - name: SS_EXT_DISCOUNT_AMT
+        description: The extended discount amount applied to a store sale.
+        expr: SS_EXT_DISCOUNT_AMT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '48.87'
+          - '693.76'
+          - '480.08'
+      - name: SS_EXT_LIST_PRICE
+        description: The extended list price for items sold in store sales transactions.
+        expr: SS_EXT_LIST_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2743.69'
+          - '976.96'
+          - '2148.30'
+      - name: SS_EXT_SALES_PRICE
+        description: The extended sales price for each store sales line item.
+        expr: SS_EXT_SALES_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2279.40'
+          - '868.14'
+          - '1624.32'
+      - name: SS_EXT_TAX
+        description: The extended tax amount applied to a store sales transaction.
+        expr: SS_EXT_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '11.17'
+          - '99.65'
+          - '14.07'
+      - name: SS_EXT_WHOLESALE_COST
+        description: The extended wholesale cost for items sold in store sales transactions.
+        expr: SS_EXT_WHOLESALE_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '570.88'
+          - '5.94'
+          - '4513.08'
+      - name: SS_LIST_PRICE
+        description: The listed price of an item at the time of a store sale.
+        expr: SS_LIST_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '61.17'
+          - '99.59'
+          - '145.00'
+      - name: SS_NET_PAID
+        description: The net amount paid for store sales transactions.
+        expr: SS_NET_PAID
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '4206.00'
+          - '746.34'
+          - '1570.50'
+      - name: SS_NET_PAID_INC_TAX
+        description: The net amount paid for store sales including tax.
+        expr: SS_NET_PAID_INC_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '3326.66'
+          - '1821.66'
+          - '1425.38'
+      - name: SS_NET_PROFIT
+        description: The net profit amount for each store sale transaction.
+        expr: SS_NET_PROFIT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '810.70'
+          - '-191.75'
+          - '-2091.90'
+      - name: SS_SALES_PRICE
+        description: The selling price of items in store sales transactions.
+        expr: SS_SALES_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '103.98'
+          - '48.79'
+          - '13.13'
+      - name: SS_WHOLESALE_COST
+        description: The wholesale cost of items sold in store sales transactions.
+        expr: SS_WHOLESALE_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '38.08'
+          - '44.65'
+          - '64.24'
+    metrics:
+      - name: SS_COUPON_AMT
+        synonyms:
+          - coupons
+        description: The discount amount applied to a store sale through the use of a coupon.
+        expr: avg(SS_COUPON_AMT)
+        access_modifier: public_access
+      - name: SS_EXT_DISCOUNT_AMT
+        synonyms:
+          - discount
+        description: The extended discount amount applied to store sales line items.
+        expr: avg(SS_EXT_DISCOUNT_AMT)
+        access_modifier: public_access
+      - name: SS_EXT_LIST_PRICE
+        synonyms:
+          - extended list price
+        description: The extended list price for items in a store sale.
+        expr: avg(SS_EXT_LIST_PRICE)
+        access_modifier: public_access
+      - name: SS_EXT_SALES_PRICE
+        synonyms:
+          - sale price
+        description: The extended sales price for items in a store sale.
+        expr: avg(SS_EXT_SALES_PRICE)
+        access_modifier: public_access
+      - name: SS_EXT_TAX
+        synonyms:
+          - extended tax
+        description: The extended tax amount applied to a store sales transaction.
+        expr: avg(SS_EXT_TAX)
+        access_modifier: public_access
+      - name: SS_EXT_WHOLESALE_COST
+        synonyms:
+          - extended wholesale cost
+        description: The extended wholesale cost for items in a store sale.
+        expr: avg(SS_EXT_WHOLESALE_COST)
+        access_modifier: public_access
+      - name: SS_LIST_PRICE
+        synonyms:
+          - list price
+        description: The list price of items sold in store sales transactions.
+        expr: avg(SS_LIST_PRICE)
+        access_modifier: public_access
+      - name: SS_NET_PAID
+        synonyms:
+          - net paid
+        description: The net amount paid by the customer for a store sale, excluding tax.
+        expr: sum(SS_NET_PAID)
+        access_modifier: public_access
+      - name: SS_NET_PAID_INC_TAX
+        synonyms:
+          - net paid including tax
+        description: The net amount paid by the customer for a store sale, including tax.
+        expr: sum(SS_NET_PAID_INC_TAX)
+        access_modifier: public_access
+      - name: SS_NET_PROFIT
+        synonyms:
+          - net profit
+        description: The net profit earned from a store sales transaction.
+        expr: sum(SS_NET_PROFIT)
+        access_modifier: public_access
+      - name: SS_SALES_PRICE
+        synonyms:
+          - sales price
+        description: The sales price of items sold in store sales transactions.
+        expr: avg(SS_SALES_PRICE)
+        access_modifier: public_access
+      - name: SS_WHOLESALE_COST
+        synonyms:
+          - wholesale cost
+        description: The wholesale cost of items sold in store sales transactions.
+        expr: avg(SS_WHOLESALE_COST)
+        access_modifier: public_access
+      - name: SS_QUANTITY
+        synonyms:
+          - units sold, quantity sold
+        description: The number of units sold in a store sales transaction.
+        expr: sum(SS_QUANTITY)
+        access_modifier: public_access
+    primary_key:
+      columns:
+        - SS_ITEM_SK
+        - SS_TICKET_NUMBER
+    foreign_keys:
+      - fkey_columns:
+          - SS_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - SS_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - SS_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - SS_SOLD_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - SS_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - SS_ITEM_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: ITEM
+        pkey_columns:
+          - I_ITEM_SK
+      - fkey_columns:
+          - SS_PROMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: PROMOTION
+        pkey_columns:
+          - P_PROMO_SK
+      - fkey_columns:
+          - SS_STORE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: STORE
+        pkey_columns:
+          - S_STORE_SK
+      - fkey_columns:
+          - SS_SOLD_TIME_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: TIME_DIM
+        pkey_columns:
+          - T_TIME_SK
+  - name: TIME_DIM
+    description: The table contains records representing distinct time-of-day entries used as a dimensional reference. Each record captures a specific moment broken down into hour, minute, and second components, along with categorical groupings such as AM/PM designation, shift, sub-shift, and meal time period.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: TIME_DIM
+    dimensions:
+      - name: T_AM_PM
+        description: Indicates whether a time is in the ante meridiem or post meridiem half of the day.
+        expr: T_AM_PM
+        data_type: VARCHAR(2)
+        sample_values:
+          - PM
+          - AM
+      - name: T_HOUR
+        description: The hour component of a time value.
+        expr: T_HOUR
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '2'
+          - '0'
+      - name: T_MEAL_TIME
+        description: The meal time associated with a specific time of day.
+        expr: T_MEAL_TIME
+        data_type: VARCHAR(20)
+        sample_values:
+          - breakfast
+          - lunch
+      - name: T_MINUTE
+        description: The minute component of a time value.
+        expr: T_MINUTE
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2'
+          - '1'
+          - '0'
+      - name: T_SECOND
+        description: The second component of a time value.
+        expr: T_SECOND
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '0'
+          - '9'
+          - '1'
+      - name: T_SHIFT
+        description: The shift of the day such as morning, afternoon, or evening periods.
+        expr: T_SHIFT
+        data_type: VARCHAR(20)
+        sample_values:
+          - third
+          - first
+          - second
+      - name: T_SUB_SHIFT
+        description: |-
+          The sub-shift period of the day such as morning, afternoon, evening, or night.
+
+          Wait, I need to follow the confidentiality guideline and not disclose sample values.
+
+          The sub-shift period within a given shift of the day.
+        expr: T_SUB_SHIFT
+        data_type: VARCHAR(20)
+        sample_values:
+          - afternoon
+          - morning
+          - night
+      - name: T_TIME
+        description: A numeric representation of a specific time within the time dimension.
+        expr: T_TIME
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '76'
+          - '115'
+          - '189'
+      - name: T_TIME_ID
+        description: Unique identifier for each time dimension record.
+        expr: T_TIME_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAAFAAAAAAA
+          - AAAAAAAAKNAAAAAA
+          - AAAAAAAABAAAAAAA
+      - name: T_TIME_SK
+        description: Surrogate key uniquely identifying each time record in the time dimension.
+        expr: T_TIME_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '141'
+          - '151'
+          - '253'
+    primary_key:
+      columns:
+        - T_TIME_SK
+  - name: WAREHOUSE
+    description: The table contains records of warehouse facilities. Each record represents a single warehouse location and includes details about the facility's identity, physical size, and full address including geographic and timezone offset information.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: WAREHOUSE
+    dimensions:
+      - name: W_CITY
+        description: The city where the warehouse is located.
+        expr: W_CITY
+        data_type: VARCHAR(60)
+        sample_values:
+          - Shiloh
+          - Cedar Grove
+          - Greenwood
+      - name: W_COUNTRY
+        description: The country where the warehouse is located.
+        expr: W_COUNTRY
+        data_type: VARCHAR(20)
+        sample_values:
+          - United States
+      - name: W_COUNTY
+        description: The county associated with the warehouse location.
+        expr: W_COUNTY
+        data_type: VARCHAR(30)
+        sample_values:
+          - Ziebach County
+          - Raleigh County
+          - Franklin Parish
+      - name: W_STATE
+        description: The two-letter United States state abbreviation associated with the warehouse location.
+        expr: W_STATE
+        data_type: VARCHAR(2)
+        sample_values:
+          - LA
+          - SD
+          - WV
+      - name: W_STREET_NAME
+        description: The street name associated with the warehouse address.
+        expr: W_STREET_NAME
+        data_type: VARCHAR(60)
+        sample_values:
+          - Ash Laurel
+          - View First
+          - '6th '
+      - name: W_STREET_NUMBER
+        description: The street number of the warehouse's address.
+        expr: W_STREET_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - '651'
+          - '600'
+          - '779'
+      - name: W_STREET_TYPE
+        description: The street type component of the warehouse's address.
+        expr: W_STREET_TYPE
+        data_type: VARCHAR(15)
+        sample_values:
+          - Dr.
+          - Parkway
+          - Avenue
+      - name: W_SUITE_NUMBER
+        description: The suite number associated with the warehouse address.
+        expr: W_SUITE_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - Suite P
+          - Suite 0
+          - Suite 470
+      - name: W_WAREHOUSE_ID
+        description: Unique identifier assigned to each warehouse.
+        expr: W_WAREHOUSE_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAACAAAAAAA
+          - AAAAAAAANAAAAAAA
+          - AAAAAAAABAAAAAAA
+      - name: W_WAREHOUSE_NAME
+        description: The name of the warehouse.
+        expr: W_WAREHOUSE_NAME
+        data_type: VARCHAR(20)
+        sample_values:
+          - Doors canno
+          - Conventional childr
+          - Important issues liv
+      - name: W_WAREHOUSE_SK
+        description: Surrogate key uniquely identifying each warehouse record.
+        expr: W_WAREHOUSE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1'
+          - '2'
+          - '3'
+      - name: W_WAREHOUSE_SQ_FT
+        description: The square footage of the warehouse.
+        expr: W_WAREHOUSE_SQ_FT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '138504'
+          - '294242'
+          - '758375'
+      - name: W_ZIP
+        description: The zip code associated with the warehouse location.
+        expr: W_ZIP
+        data_type: VARCHAR(10)
+        sample_values:
+          - '58828'
+          - '20411'
+          - '79275'
+    facts:
+      - name: W_GMT_OFFSET
+        description: The Greenwich Mean Time (GMT) offset for the warehouse location.
+        expr: W_GMT_OFFSET
+        data_type: NUMBER(5,2)
+        access_modifier: public_access
+        sample_values:
+          - '-5.00'
+          - '-6.00'
+    primary_key:
+      columns:
+        - W_WAREHOUSE_SK
+  - name: WEB_PAGE
+    description: The table contains records of individual web pages and their associated metadata. Each record includes details about the page's lifecycle dates, content characteristics such as character, link, and image counts, as well as advertising capacity and page type.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: WEB_PAGE
+    dimensions:
+      - name: WP_ACCESS_DATE_SK
+        description: The surrogate key referencing the date when the web page was last accessed.
+        expr: WP_ACCESS_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2452568'
+          - '2452582'
+          - '2452580'
+      - name: WP_AUTOGEN_FLAG
+        description: Flag indicating whether the web page was automatically generated.
+        expr: WP_AUTOGEN_FLAG
+        data_type: VARCHAR(1)
+        sample_values:
+          - 'N'
+          - 'Y'
+      - name: WP_CHAR_COUNT
+        description: The total number of characters on a web page.
+        expr: WP_CHAR_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1564'
+          - '1532'
+          - '3566'
+      - name: WP_CREATION_DATE_SK
+        description: Surrogate key referencing the creation date of the web page.
+        expr: WP_CREATION_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450814'
+          - '2450812'
+          - '2450810'
+      - name: WP_CUSTOMER_SK
+        description: The surrogate key identifying the customer associated with the web page.
+        expr: WP_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '62598539'
+          - '55601898'
+      - name: WP_IMAGE_COUNT
+        description: The number of images on a web page.
+        expr: WP_IMAGE_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3'
+          - '2'
+          - '7'
+      - name: WP_LINK_COUNT
+        description: The number of links on a web page.
+        expr: WP_LINK_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '8'
+          - '4'
+          - '18'
+      - name: WP_MAX_AD_COUNT
+        description: The maximum number of advertisements allowed on a web page.
+        expr: WP_MAX_AD_COUNT
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3'
+          - '4'
+          - '1'
+      - name: WP_TYPE
+        description: The type or category of a web page.
+        expr: WP_TYPE
+        data_type: VARCHAR(50)
+        sample_values:
+          - welcome
+          - protected
+          - feedback
+      - name: WP_URL
+        description: The URL of the web page.
+        expr: WP_URL
+        data_type: VARCHAR(100)
+        sample_values:
+          - http://www.foo.com
+      - name: WP_WEB_PAGE_ID
+        description: Unique identifier assigned to each web page.
+        expr: WP_WEB_PAGE_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAACAAAAAAA
+          - AAAAAAAAEAAAAAAA
+          - AAAAAAAAALAAAAAA
+      - name: WP_WEB_PAGE_SK
+        description: The surrogate key uniquely identifying each web page record.
+        expr: WP_WEB_PAGE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '59'
+          - '187'
+          - '89'
+    time_dimensions:
+      - name: WP_REC_END_DATE
+        description: The date when the web page record became inactive or expired.
+        expr: WP_REC_END_DATE
+        data_type: DATE
+        sample_values:
+          - '1999-09-03'
+          - '2000-09-02'
+      - name: WP_REC_START_DATE
+        description: The date when the web page record became active or valid.
+        expr: WP_REC_START_DATE
+        data_type: DATE
+        sample_values:
+          - '1999-09-04'
+          - '2000-09-03'
+          - '1997-09-03'
+    primary_key:
+      columns:
+        - WP_WEB_PAGE_SK
+    foreign_keys:
+      - fkey_columns:
+          - WP_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - WP_ACCESS_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - WP_CREATION_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+  - name: WEB_RETURNS
+    description: The table contains records of product returns made through a web channel. Each record represents a single return transaction and includes details about the returned item, the associated order, and financial information such as return amounts, taxes, and shipping costs. Records also capture details about the customers involved in the refund and return process, including their demographic and address information, as well as the reason for the return.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: WEB_RETURNS
+    dimensions:
+      - name: WR_ITEM_SK
+        description: Surrogate key identifying the item associated with a web return.
+        expr: WR_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '314251'
+          - '125233'
+          - '386077'
+      - name: WR_ORDER_NUMBER
+        description: The order number associated with a web return transaction.
+        expr: WR_ORDER_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '381040586'
+          - '482392025'
+          - '113740999'
+      - name: WR_REASON_SK
+        description: Surrogate key identifying the reason associated with a web return.
+        expr: WR_REASON_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '21'
+          - '52'
+          - '70'
+      - name: WR_REFUNDED_ADDR_SK
+        description: Surrogate key referencing the address associated with the refunded customer on a web return.
+        expr: WR_REFUNDED_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '8425419'
+          - '478105'
+          - '32050012'
+      - name: WR_REFUNDED_CDEMO_SK
+        description: Surrogate key referencing the customer demographic profile of the refunded customer in a web return transaction.
+        expr: WR_REFUNDED_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1223464'
+          - '274025'
+          - '811371'
+      - name: WR_REFUNDED_CUSTOMER_SK
+        description: Surrogate key identifying the customer who received a refund for a web return.
+        expr: WR_REFUNDED_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '20510819'
+          - '60976230'
+          - '2429353'
+      - name: WR_REFUNDED_HDEMO_SK
+        description: Surrogate key referencing the household demographic profile of the customer who received the refund.
+        expr: WR_REFUNDED_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2743'
+          - '903'
+          - '4412'
+      - name: WR_RETURN_QUANTITY
+        description: The quantity of items returned in a web return transaction.
+        expr: WR_RETURN_QUANTITY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '92'
+          - '4'
+          - '31'
+      - name: WR_RETURNED_DATE_SK
+        description: The surrogate key referencing the date on which a web order item was returned.
+        expr: WR_RETURNED_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2451815'
+          - '2451934'
+          - '2451933'
+      - name: WR_RETURNED_TIME_SK
+        description: Surrogate key referencing the time of day when the web return transaction was recorded.
+        expr: WR_RETURNED_TIME_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '39023'
+          - '56878'
+          - '39071'
+      - name: WR_RETURNING_ADDR_SK
+        description: The surrogate key identifying the address of the customer returning the web order.
+        expr: WR_RETURNING_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '10324621'
+          - '4455535'
+          - '29749826'
+      - name: WR_RETURNING_CDEMO_SK
+        description: Surrogate key referencing the customer demographic profile of the individual returning the web order.
+        expr: WR_RETURNING_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '736834'
+          - '1006108'
+          - '620080'
+      - name: WR_RETURNING_CUSTOMER_SK
+        description: Surrogate key identifying the customer who is returning the item.
+        expr: WR_RETURNING_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '25788697'
+          - '33762535'
+          - '23923377'
+      - name: WR_RETURNING_HDEMO_SK
+        description: Surrogate key referencing the household demographic profile of the customer returning the web order.
+        expr: WR_RETURNING_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2971'
+          - '7037'
+          - '2695'
+      - name: WR_WEB_PAGE_SK
+        description: The surrogate key identifying the web page associated with the web return.
+        expr: WR_WEB_PAGE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1012'
+          - '2677'
+          - '2269'
+    facts:
+      - name: WR_ACCOUNT_CREDIT
+        description: The amount of account credit applied to a web return transaction.
+        expr: WR_ACCOUNT_CREDIT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '70.68'
+          - '26.19'
+          - '56.74'
+      - name: WR_FEE
+        description: The fee associated with a web return transaction.
+        expr: WR_FEE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '57.54'
+          - '49.39'
+          - '29.09'
+      - name: WR_NET_LOSS
+        description: The net loss amount associated with a web return transaction.
+        expr: WR_NET_LOSS
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '494.25'
+          - '1719.45'
+          - '1365.55'
+      - name: WR_REFUNDED_CASH
+        description: The amount of cash refunded to the customer during a web return transaction.
+        expr: WR_REFUNDED_CASH
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1474.33'
+          - '16.00'
+          - '152.66'
+      - name: WR_RETURN_AMT
+        description: The monetary amount associated with a web return transaction.
+        expr: WR_RETURN_AMT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '3090.24'
+          - '592.40'
+          - '76.14'
+      - name: WR_RETURN_AMT_INC_TAX
+        description: The total return amount including tax for web returns.
+        expr: WR_RETURN_AMT_INC_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2227.68'
+          - '846.64'
+          - '98.88'
+      - name: WR_RETURN_SHIP_COST
+        description: The shipping cost associated with a web return.
+        expr: WR_RETURN_SHIP_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1024.80'
+          - '21.55'
+          - '266.91'
+      - name: WR_RETURN_TAX
+        description: The tax amount applied to a web return transaction.
+        expr: WR_RETURN_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2.71'
+          - '2.17'
+          - '23.44'
+      - name: WR_REVERSED_CHARGE
+        description: The reversed charge amount associated with a web return transaction.
+        expr: WR_REVERSED_CHARGE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '11.43'
+          - '1371.25'
+          - '37.71'
+    metrics:
+      - name: WR_FEE
+        synonyms:
+          - return fee
+        description: The processing fee associated with a web return.
+        expr: avg(WR_FEE)
+        access_modifier: public_access
+      - name: WR_RETURN_SHIP_COST
+        synonyms:
+          - return shipping cost
+        description: The shipping cost associated with a web return.
+        expr: avg(WR_RETURN_SHIP_COST)
+        access_modifier: public_access
+      - name: WR_RETURN_TAX
+        synonyms:
+          - return tax
+        description: The tax amount associated with a web return.
+        expr: avg(WR_RETURN_TAX)
+        access_modifier: public_access
+      - name: WR_NET_LOSS
+        synonyms:
+          - net loss
+        description: The net loss incurred by the business from a web return.
+        expr: sum(WR_NET_LOSS)
+        access_modifier: public_access
+      - name: WR_REFUNDED_CASH
+        synonyms:
+          - refunded cash
+        description: The amount of cash refunded to a customer as part of a web return.
+        expr: sum(WR_REFUNDED_CASH)
+        access_modifier: public_access
+      - name: WR_RETURN_AMT
+        synonyms:
+          - return amount
+        description: The amount returned by a customer in a web return transaction, excluding tax.
+        expr: sum(WR_RETURN_AMT)
+        access_modifier: public_access
+      - name: WR_RETURN_AMT_INC_TAX
+        synonyms:
+          - return amount including tax
+        description: The amount returned by a customer in a web return transaction, including tax.
+        expr: sum(WR_RETURN_AMT_INC_TAX)
+        access_modifier: public_access
+      - name: WR_REVERSED_CHARGE
+        synonyms:
+          - reversed charge
+        description: The reversed charge amount associated with a web return.
+        expr: sum(WR_REVERSED_CHARGE)
+        access_modifier: public_access
+      - name: WR_ACCOUNT_CREDIT
+        synonyms:
+          - account credit
+        description: The amount of account credit issued to a customer as part of a web return.
+        expr: sum(WR_ACCOUNT_CREDIT)
+        access_modifier: public_access
+      - name: WR_RETURN_QUANTITY
+        synonyms:
+          - units returned, quantity returned
+        description: The number of units returned in a web return transaction.
+        expr: sum(WR_RETURN_QUANTITY)
+        access_modifier: public_access
+    primary_key:
+      columns:
+        - WR_ITEM_SK
+        - WR_ORDER_NUMBER
+    foreign_keys:
+      - fkey_columns:
+          - WR_RETURNING_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - WR_REFUNDED_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - WR_RETURNING_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - WR_REFUNDED_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - WR_REFUNDED_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - WR_RETURNING_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - WR_RETURNED_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - WR_REFUNDED_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - WR_RETURNING_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - WR_ITEM_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: ITEM
+        pkey_columns:
+          - I_ITEM_SK
+      - fkey_columns:
+          - WR_REASON_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: REASON
+        pkey_columns:
+          - R_REASON_SK
+      - fkey_columns:
+          - WR_RETURNED_TIME_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: TIME_DIM
+        pkey_columns:
+          - T_TIME_SK
+      - fkey_columns:
+          - WR_WEB_PAGE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: WEB_PAGE
+        pkey_columns:
+          - WP_WEB_PAGE_SK
+      - fkey_columns:
+          - WR_ITEM_SK
+          - WR_ORDER_NUMBER
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: WEB_SALES
+        pkey_columns:
+          - WS_ITEM_SK
+          - WS_ORDER_NUMBER
+  - name: WEB_SALES
+    description: The table contains records of web-based sales channel transactions. Each record represents a single sale and includes details about the item sold, billing and shipping customer information, web page and site references, fulfillment details such as warehouse and shipping mode, and financial details including quantity and wholesale cost.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: WEB_SALES
+    dimensions:
+      - name: WS_BILL_ADDR_SK
+        description: Surrogate key referencing the billing address associated with a web sale.
+        expr: WS_BILL_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '15406969'
+          - '2091586'
+          - '14147358'
+      - name: WS_BILL_CDEMO_SK
+        description: Surrogate key referencing the customer demographic profile associated with the billing customer for a web sale.
+        expr: WS_BILL_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '1456962'
+          - '579610'
+          - '169191'
+      - name: WS_BILL_CUSTOMER_SK
+        description: The surrogate key identifying the billing customer associated with a web sale.
+        expr: WS_BILL_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '8825197'
+          - '22886052'
+          - '11523192'
+      - name: WS_BILL_HDEMO_SK
+        description: Surrogate key referencing the household demographic profile associated with the billing party for a web sale.
+        expr: WS_BILL_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '536'
+          - '3373'
+          - '52'
+      - name: WS_ITEM_SK
+        description: The surrogate key identifying the item associated with a web sale.
+        expr: WS_ITEM_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '286677'
+          - '42227'
+          - '312837'
+      - name: WS_ORDER_NUMBER
+        description: The unique identifier assigned to each web sales order.
+        expr: WS_ORDER_NUMBER
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '7250496'
+          - '203427413'
+          - '246920719'
+      - name: WS_PROMO_SK
+        description: The surrogate key identifying the promotion associated with a web sale.
+        expr: WS_PROMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '40'
+          - '1368'
+          - '320'
+      - name: WS_QUANTITY
+        description: The quantity of items purchased in a web sales transaction.
+        expr: WS_QUANTITY
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '95'
+          - '26'
+          - '84'
+      - name: WS_SHIP_ADDR_SK
+        description: Surrogate key referencing the shipping address associated with a web sale.
+        expr: WS_SHIP_ADDR_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '31972581'
+          - '30924767'
+          - '2180300'
+      - name: WS_SHIP_CDEMO_SK
+        description: Surrogate key referencing the customer demographic profile associated with the shipping recipient of a web sale.
+        expr: WS_SHIP_CDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '371490'
+          - '1171028'
+          - '958847'
+      - name: WS_SHIP_CUSTOMER_SK
+        description: Surrogate key identifying the customer to whom the web sale order was shipped.
+        expr: WS_SHIP_CUSTOMER_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '26724872'
+          - '47568597'
+          - '52649956'
+      - name: WS_SHIP_DATE_SK
+        description: The surrogate key referencing the date on which the web sale order was shipped.
+        expr: WS_SHIP_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2452216'
+          - '2452187'
+          - '2452175'
+      - name: WS_SHIP_HDEMO_SK
+        description: Surrogate key referencing the household demographic profile associated with the shipping address for a web sale.
+        expr: WS_SHIP_HDEMO_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '6868'
+          - '1393'
+          - '5400'
+      - name: WS_SHIP_MODE_SK
+        description: Surrogate key identifying the shipping mode used for a web sale.
+        expr: WS_SHIP_MODE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '10'
+          - '8'
+          - '17'
+      - name: WS_SOLD_DATE_SK
+        description: The surrogate key referencing the date on which the web sale was made.
+        expr: WS_SOLD_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2452148'
+          - '2452119'
+          - '2452093'
+      - name: WS_SOLD_TIME_SK
+        description: Surrogate key referencing the time at which a web sale was made.
+        expr: WS_SOLD_TIME_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '34514'
+          - '76031'
+          - '59431'
+      - name: WS_WAREHOUSE_SK
+        description: Surrogate key identifying the warehouse associated with a web sale.
+        expr: WS_WAREHOUSE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '13'
+          - '16'
+          - '21'
+      - name: WS_WEB_PAGE_SK
+        description: The surrogate key identifying the web page associated with a web sale.
+        expr: WS_WEB_PAGE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '615'
+          - '803'
+          - '3502'
+      - name: WS_WEB_SITE_SK
+        description: Surrogate key identifying the web site associated with the web sale.
+        expr: WS_WEB_SITE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '21'
+          - '35'
+          - '25'
+    facts:
+      - name: WS_COUPON_AMT
+        description: The discount amount applied to a web sale transaction through the use of a coupon.
+        expr: WS_COUPON_AMT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2.04'
+          - '5806.50'
+          - '95.58'
+      - name: WS_EXT_DISCOUNT_AMT
+        description: The extended discount amount applied to web sales transactions.
+        expr: WS_EXT_DISCOUNT_AMT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2834.33'
+          - '197.12'
+          - '158.04'
+      - name: WS_EXT_LIST_PRICE
+        description: The extended list price for items in a web sales transaction.
+        expr: WS_EXT_LIST_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '4002.56'
+          - '10359.96'
+          - '12854.27'
+      - name: WS_EXT_SALES_PRICE
+        description: The extended sales price for web sales transactions.
+        expr: WS_EXT_SALES_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '3520.40'
+          - '55.55'
+          - '275.49'
+      - name: WS_EXT_SHIP_COST
+        description: The extended shipping cost associated with a web sale.
+        expr: WS_EXT_SHIP_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1352.64'
+          - '32.12'
+          - '697.74'
+      - name: WS_EXT_TAX
+        description: The extended tax amount applied to web sales transactions.
+        expr: WS_EXT_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '34.62'
+          - '5.43'
+          - '473.32'
+      - name: WS_EXT_WHOLESALE_COST
+        description: The extended wholesale cost of items sold through the web sales channel.
+        expr: WS_EXT_WHOLESALE_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2445.52'
+          - '2817.50'
+          - '2429.66'
+      - name: WS_LIST_PRICE
+        description: The listed price of an item sold through the web sales channel.
+        expr: WS_LIST_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '75.24'
+          - '138.78'
+          - '165.05'
+      - name: WS_NET_PAID
+        description: The net amount paid for web sales transactions.
+        expr: WS_NET_PAID
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '2058.36'
+          - '244.72'
+          - '487.89'
+      - name: WS_NET_PAID_INC_SHIP
+        description: The net amount paid for web sales including shipping charges.
+        expr: WS_NET_PAID_INC_SHIP
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '580.98'
+          - '2008.00'
+          - '4521.57'
+      - name: WS_NET_PAID_INC_SHIP_TAX
+        description: The net amount paid for web sales including shipping and tax.
+        expr: WS_NET_PAID_INC_SHIP_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '3152.30'
+          - '1883.73'
+          - '7744.61'
+      - name: WS_NET_PAID_INC_TAX
+        description: The net amount paid for web sales including tax.
+        expr: WS_NET_PAID_INC_TAX
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '1051.09'
+          - '3973.24'
+          - '2396.20'
+      - name: WS_NET_PROFIT
+        description: The net profit amount for each web sale transaction.
+        expr: WS_NET_PROFIT
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '763.64'
+          - '-371.54'
+          - '-7693.86'
+      - name: WS_SALES_PRICE
+        description: The selling price of items in web sales transactions.
+        expr: WS_SALES_PRICE
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '23.10'
+          - '53.78'
+          - '29.19'
+      - name: WS_WHOLESALE_COST
+        description: The wholesale cost of items sold through the web sales channel.
+        expr: WS_WHOLESALE_COST
+        data_type: NUMBER(7,2)
+        access_modifier: public_access
+        sample_values:
+          - '50.62'
+          - '6.21'
+          - '45.08'
+    metrics:
+      - name: WS_COUPON_AMT
+        synonyms:
+          - coupons
+        description: The discount amount applied to a web sale through the use of a coupon.
+        expr: avg(WS_COUPON_AMT)
+        access_modifier: public_access
+      - name: WS_EXT_DISCOUNT_AMT
+        synonyms:
+          - discount
+        description: The extended discount amount applied to web sales line items.
+        expr: avg(WS_EXT_DISCOUNT_AMT)
+        access_modifier: public_access
+      - name: WS_EXT_LIST_PRICE
+        synonyms:
+          - extended list price
+        description: The extended list price for items in a web sale.
+        expr: avg(WS_EXT_LIST_PRICE)
+        access_modifier: public_access
+      - name: WS_EXT_SALES_PRICE
+        synonyms:
+          - sale price
+        description: The extended sales price for items in a web sale.
+        expr: avg(WS_EXT_SALES_PRICE)
+        access_modifier: public_access
+      - name: WS_EXT_SHIP_COST
+        synonyms:
+          - extended shipping cost
+        description: The extended shipping cost for web sales transactions.
+        expr: avg(WS_EXT_SHIP_COST)
+        access_modifier: public_access
+      - name: WS_EXT_TAX
+        synonyms:
+          - extended tax
+        description: The extended tax amount applied to a web sales transaction.
+        expr: avg(WS_EXT_TAX)
+        access_modifier: public_access
+      - name: WS_EXT_WHOLESALE_COST
+        synonyms:
+          - extended wholesale cost
+        description: The extended wholesale cost for items in a web sale.
+        expr: avg(WS_EXT_WHOLESALE_COST)
+        access_modifier: public_access
+      - name: WS_LIST_PRICE
+        synonyms:
+          - list price
+        description: The list price of items sold through the web sales channel.
+        expr: avg(WS_LIST_PRICE)
+        access_modifier: public_access
+      - name: WS_NET_PAID
+        synonyms:
+          - net paid
+        description: The net amount paid by the customer for a web sale, excluding shipping and tax.
+        expr: sum(WS_NET_PAID)
+        access_modifier: public_access
+      - name: WS_NET_PAID_INC_SHIP
+        synonyms:
+          - net paid including shipping
+        description: The net amount paid by the customer for a web sale, including shipping.
+        expr: sum(WS_NET_PAID_INC_SHIP)
+        access_modifier: public_access
+      - name: WS_NET_PAID_INC_SHIP_TAX
+        synonyms:
+          - net paid including shipping and tax
+        description: The net amount paid by the customer for a web sale, including shipping and tax.
+        expr: sum(WS_NET_PAID_INC_SHIP_TAX)
+        access_modifier: public_access
+      - name: WS_NET_PAID_INC_TAX
+        synonyms:
+          - net paid including tax
+        description: The net amount paid by the customer for a web sale, including tax.
+        expr: sum(WS_NET_PAID_INC_TAX)
+        access_modifier: public_access
+      - name: WS_NET_PROFIT
+        synonyms:
+          - net profit
+        description: The net profit earned from a web sales transaction.
+        expr: sum(WS_NET_PROFIT)
+        access_modifier: public_access
+      - name: WS_SALES_PRICE
+        synonyms:
+          - sales price
+        description: The sales price of items sold through the web sales channel.
+        expr: avg(WS_SALES_PRICE)
+        access_modifier: public_access
+      - name: WS_WHOLESALE_COST
+        synonyms:
+          - wholesale cost
+        description: The wholesale cost of items sold through the web sales channel.
+        expr: avg(WS_WHOLESALE_COST)
+        access_modifier: public_access
+      - name: WS_QUANTITY
+        synonyms:
+          - units sold, quantity sold
+        description: The number of units sold in a web sales transaction.
+        expr: sum(WS_QUANTITY)
+        access_modifier: public_access
+    primary_key:
+      columns:
+        - WS_ITEM_SK
+        - WS_ORDER_NUMBER
+    foreign_keys:
+      - fkey_columns:
+          - WS_BILL_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - WS_SHIP_CUSTOMER_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER
+        pkey_columns:
+          - C_CUSTOMER_SK
+      - fkey_columns:
+          - WS_SHIP_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - WS_BILL_ADDR_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_ADDRESS
+        pkey_columns:
+          - CA_ADDRESS_SK
+      - fkey_columns:
+          - WS_BILL_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - WS_SHIP_CDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: CUSTOMER_DEMOGRAPHICS
+        pkey_columns:
+          - CD_DEMO_SK
+      - fkey_columns:
+          - WS_SHIP_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - WS_SOLD_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - WS_SHIP_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - WS_BILL_HDEMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: HOUSEHOLD_DEMOGRAPHICS
+        pkey_columns:
+          - HD_DEMO_SK
+      - fkey_columns:
+          - WS_ITEM_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: ITEM
+        pkey_columns:
+          - I_ITEM_SK
+      - fkey_columns:
+          - WS_PROMO_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: PROMOTION
+        pkey_columns:
+          - P_PROMO_SK
+      - fkey_columns:
+          - WS_SHIP_MODE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: SHIP_MODE
+        pkey_columns:
+          - SM_SHIP_MODE_SK
+      - fkey_columns:
+          - WS_SOLD_TIME_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: TIME_DIM
+        pkey_columns:
+          - T_TIME_SK
+      - fkey_columns:
+          - WS_WAREHOUSE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: WAREHOUSE
+        pkey_columns:
+          - W_WAREHOUSE_SK
+      - fkey_columns:
+          - WS_WEB_PAGE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: WEB_PAGE
+        pkey_columns:
+          - WP_WEB_PAGE_SK
+      - fkey_columns:
+          - WS_WEB_SITE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: WEB_SITE
+        pkey_columns:
+          - WEB_SITE_SK
+  - name: WEB_SITE
+    description: The table contains records of web sales sites, including their operational details and associated organizational information. Each record captures the site's active period, classification, and marketing attributes, along with the managing company's identity and physical address details.
+    base_table:
+      database: SNOWFLAKE_SAMPLE_DATA
+      schema: TPCDS_SF10TCL
+      table: WEB_SITE
+    dimensions:
+      - name: WEB_CITY
+        description: The city associated with the web site location.
+        expr: WEB_CITY
+        data_type: VARCHAR(60)
+        sample_values:
+          - Greenwood
+          - Antioch
+          - Unionville
+      - name: WEB_CLASS
+        description: The classification or category assigned to the web site.
+        expr: WEB_CLASS
+        data_type: VARCHAR(50)
+        sample_values:
+          - Unknown
+      - name: WEB_CLOSE_DATE_SK
+        description: The surrogate key referencing the date when the web site was closed.
+        expr: WEB_CLOSE_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2445674'
+          - '2446218'
+      - name: WEB_COMPANY_ID
+        description: The identifier of the company associated with the web site.
+        expr: WEB_COMPANY_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '4'
+          - '5'
+          - '6'
+      - name: WEB_COMPANY_NAME
+        description: The name of the web company associated with the website.
+        expr: WEB_COMPANY_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - ese
+          - anti
+          - cally
+      - name: WEB_COUNTRY
+        description: The country where the web site is located.
+        expr: WEB_COUNTRY
+        data_type: VARCHAR(20)
+        sample_values:
+          - United States
+      - name: WEB_COUNTY
+        description: The county associated with the web site.
+        expr: WEB_COUNTY
+        data_type: VARCHAR(30)
+        sample_values:
+          - Harper County
+          - Baltimore County
+          - Green Lake County
+      - name: WEB_MANAGER
+        description: The name of the manager responsible for the web site.
+        expr: WEB_MANAGER
+        data_type: VARCHAR(40)
+        sample_values:
+          - Mario Whitehurst
+          - Ronald Shaffer
+          - Harold Wilson
+      - name: WEB_MARKET_MANAGER
+        description: The name of the market manager responsible for the web site.
+        expr: WEB_MARKET_MANAGER
+        data_type: VARCHAR(40)
+        sample_values:
+          - Joe George
+          - David Myers
+          - James Harris
+      - name: WEB_MKT_CLASS
+        description: The marketing classification or category assigned to the web site.
+        expr: WEB_MKT_CLASS
+        data_type: VARCHAR(50)
+        sample_values:
+          - As strong notes deal questions. Proud visito
+          - Necessary, intermediat
+          - Grey lines ought to result indeed centres. Tod
+      - name: WEB_MKT_DESC
+        description: Marketing description text associated with the web site.
+        expr: WEB_MKT_DESC
+        data_type: VARCHAR(100)
+        sample_values:
+          - Formerly long minds deal aside parties. Lef
+          - Well similar decisions used to keep hardly democratic, personal priorities.
+          - Lucky passengers know. Red details will not hang alive, international s
+      - name: WEB_MKT_ID
+        description: The marketing identifier associated with a web site.
+        expr: WEB_MKT_ID
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '3'
+          - '6'
+          - '2'
+      - name: WEB_NAME
+        description: The name of the web site.
+        expr: WEB_NAME
+        data_type: VARCHAR(50)
+        sample_values:
+          - site_2
+          - site_1
+          - site_0
+      - name: WEB_OPEN_DATE_SK
+        description: The surrogate key referencing the date when the web site was opened.
+        expr: WEB_OPEN_DATE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '2450705'
+          - '2450807'
+          - '2450781'
+      - name: WEB_SITE_ID
+        description: Unique identifier for a web site.
+        expr: WEB_SITE_ID
+        data_type: VARCHAR(16)
+        sample_values:
+          - AAAAAAAACAAAAAAA
+          - AAAAAAAABAAAAAAA
+          - AAAAAAAABDAAAAAA
+      - name: WEB_SITE_SK
+        description: Surrogate key uniquely identifying each web site record.
+        expr: WEB_SITE_SK
+        data_type: NUMBER(38,0)
+        sample_values:
+          - '61'
+          - '26'
+          - '2'
+      - name: WEB_STATE
+        description: The United States state associated with the web site.
+        expr: WEB_STATE
+        data_type: VARCHAR(2)
+        sample_values:
+          - MD
+          - KS
+          - WI
+      - name: WEB_STREET_NAME
+        description: The street name associated with the web site's physical address.
+        expr: WEB_STREET_NAME
+        data_type: VARCHAR(60)
+        sample_values:
+          - Ridge Wilson
+          - Dogwood Sunset
+          - 'Washington '
+      - name: WEB_STREET_NUMBER
+        description: The street number of the web site's physical address.
+        expr: WEB_STREET_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - '753'
+          - '51'
+          - '358'
+      - name: WEB_STREET_TYPE
+        description: The street type designation associated with the web site's street address.
+        expr: WEB_STREET_TYPE
+        data_type: VARCHAR(15)
+        sample_values:
+          - Cir.
+          - Ln
+          - Pkwy
+      - name: WEB_SUITE_NUMBER
+        description: The suite number associated with the web site's address.
+        expr: WEB_SUITE_NUMBER
+        data_type: VARCHAR(10)
+        sample_values:
+          - Suite U
+          - Suite 150
+          - Suite 210
+      - name: WEB_ZIP
+        description: Zip codes associated with the web site's address.
+        expr: WEB_ZIP
+        data_type: VARCHAR(10)
+        sample_values:
+          - '21711'
+          - '58828'
+          - '65817'
+    time_dimensions:
+      - name: WEB_REC_END_DATE
+        description: The date on which the web site record became inactive or expired.
+        expr: WEB_REC_END_DATE
+        data_type: DATE
+        sample_values:
+          - '2000-08-15'
+          - '1999-08-16'
+      - name: WEB_REC_START_DATE
+        description: The date on which a web site record becomes effective.
+        expr: WEB_REC_START_DATE
+        data_type: DATE
+        sample_values:
+          - '1997-08-16'
+          - '1999-08-17'
+          - '2000-08-16'
+    facts:
+      - name: WEB_GMT_OFFSET
+        description: The offset in hours from Greenwich Mean Time (GMT) for the web site's time zone.
+        expr: WEB_GMT_OFFSET
+        data_type: NUMBER(5,2)
+        access_modifier: public_access
+        sample_values:
+          - '-6.00'
+          - '-5.00'
+          - '-7.00'
+      - name: WEB_TAX_PERCENTAGE
+        description: The percentage of tax applied to transactions on the web site.
+        expr: WEB_TAX_PERCENTAGE
+        data_type: NUMBER(5,2)
+        access_modifier: public_access
+        sample_values:
+          - '0.10'
+          - '0.00'
+          - '0.02'
+    primary_key:
+      columns:
+        - WEB_SITE_SK
+    foreign_keys:
+      - fkey_columns:
+          - WEB_CLOSE_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+      - fkey_columns:
+          - WEB_OPEN_DATE_SK
+        pkey_table:
+          database: SAMPLE_PUBLIC
+          schema: TPCDS_SF10TCL
+          table: DATE_DIM
+        pkey_columns:
+          - D_DATE_SK
+relationships:
+  - name: CALL_CENTER_TO_DATE_DIM
+    left_table: CALL_CENTER
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: CC_CLOSED_DATE_SK
+        right_column: D_DATE_SK
+  - name: CALL_CENTER_TO_DATE_DIM_2
+    left_table: CALL_CENTER
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: CC_OPEN_DATE_SK
+        right_column: D_DATE_SK
+  - name: CATALOG_PAGE_TO_DATE_DIM
+    left_table: CATALOG_PAGE
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: CP_START_DATE_SK
+        right_column: D_DATE_SK
+  - name: CATALOG_PAGE_TO_DATE_DIM_2
+    left_table: CATALOG_PAGE
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: CP_END_DATE_SK
+        right_column: D_DATE_SK
+  - name: CATALOG_RETURNS_TO_CALL_CENTER
+    left_table: CATALOG_RETURNS
+    right_table: CALL_CENTER
+    relationship_columns:
+      - left_column: CR_CALL_CENTER_SK
+        right_column: CC_CALL_CENTER_SK
+  - name: CATALOG_RETURNS_TO_CATALOG_PAGE
+    left_table: CATALOG_RETURNS
+    right_table: CATALOG_PAGE
+    relationship_columns:
+      - left_column: CR_CATALOG_PAGE_SK
+        right_column: CP_CATALOG_PAGE_SK
+  - name: CATALOG_RETURNS_TO_CATALOG_SALES
+    left_table: CATALOG_RETURNS
+    right_table: CATALOG_SALES
+    relationship_columns:
+      - left_column: CR_ITEM_SK
+        right_column: CS_ITEM_SK
+      - left_column: CR_ORDER_NUMBER
+        right_column: CS_ORDER_NUMBER
+  - name: CATALOG_RETURNS_TO_CUSTOMER
+    left_table: CATALOG_RETURNS
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: CR_RETURNING_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: CATALOG_RETURNS_TO_CUSTOMER_ADDRESS
+    left_table: CATALOG_RETURNS
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: CR_RETURNING_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: CATALOG_RETURNS_TO_CUSTOMER_DEMOGRAPHICS
+    left_table: CATALOG_RETURNS
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CR_REFUNDED_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: CATALOG_RETURNS_TO_DATE_DIM
+    left_table: CATALOG_RETURNS
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: CR_RETURNED_DATE_SK
+        right_column: D_DATE_SK
+  - name: CATALOG_RETURNS_TO_HOUSEHOLD_DEMOGRAPHICS
+    left_table: CATALOG_RETURNS
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CR_REFUNDED_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: CATALOG_RETURNS_TO_ITEM
+    left_table: CATALOG_RETURNS
+    right_table: ITEM
+    relationship_columns:
+      - left_column: CR_ITEM_SK
+        right_column: I_ITEM_SK
+  - name: CATALOG_RETURNS_TO_REASON
+    left_table: CATALOG_RETURNS
+    right_table: REASON
+    relationship_columns:
+      - left_column: CR_REASON_SK
+        right_column: R_REASON_SK
+  - name: CATALOG_RETURNS_TO_SHIP_MODE
+    left_table: CATALOG_RETURNS
+    right_table: SHIP_MODE
+    relationship_columns:
+      - left_column: CR_SHIP_MODE_SK
+        right_column: SM_SHIP_MODE_SK
+  - name: CATALOG_RETURNS_TO_TIME_DIM
+    left_table: CATALOG_RETURNS
+    right_table: TIME_DIM
+    relationship_columns:
+      - left_column: CR_RETURNED_TIME_SK
+        right_column: T_TIME_SK
+  - name: CATALOG_RETURNS_TO_WAREHOUSE
+    left_table: CATALOG_RETURNS
+    right_table: WAREHOUSE
+    relationship_columns:
+      - left_column: CR_WAREHOUSE_SK
+        right_column: W_WAREHOUSE_SK
+  - name: CATALOG_SALES_TO_CALL_CENTER
+    left_table: CATALOG_SALES
+    right_table: CALL_CENTER
+    relationship_columns:
+      - left_column: CS_CALL_CENTER_SK
+        right_column: CC_CALL_CENTER_SK
+  - name: CATALOG_SALES_TO_CATALOG_PAGE
+    left_table: CATALOG_SALES
+    right_table: CATALOG_PAGE
+    relationship_columns:
+      - left_column: CS_CATALOG_PAGE_SK
+        right_column: CP_CATALOG_PAGE_SK
+  - name: CATALOG_SALES_TO_CUSTOMER
+    left_table: CATALOG_SALES
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: CS_BILL_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: CATALOG_SALES_TO_CUSTOMER_2
+    left_table: CATALOG_SALES
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: CS_SHIP_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: CATALOG_SALES_TO_CUSTOMER_ADDRESS
+    left_table: CATALOG_SALES
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: CS_BILL_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: CATALOG_SALES_TO_CUSTOMER_ADDRESS_2
+    left_table: CATALOG_SALES
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: CS_SHIP_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: CATALOG_SALES_TO_CUSTOMER_DEMOGRAPHICS
+    left_table: CATALOG_SALES
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CS_BILL_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: CATALOG_SALES_TO_CUSTOMER_DEMOGRAPHICS_2
+    left_table: CATALOG_SALES
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CS_SHIP_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: CATALOG_SALES_TO_DATE_DIM
+    left_table: CATALOG_SALES
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: CS_SOLD_DATE_SK
+        right_column: D_DATE_SK
+  - name: CATALOG_SALES_TO_DATE_DIM_2
+    left_table: CATALOG_SALES
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: CS_SHIP_DATE_SK
+        right_column: D_DATE_SK
+  - name: CATALOG_SALES_TO_HOUSEHOLD_DEMOGRAPHICS
+    left_table: CATALOG_SALES
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CS_BILL_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: CATALOG_SALES_TO_HOUSEHOLD_DEMOGRAPHICS_2
+    left_table: CATALOG_SALES
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CS_SHIP_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: CATALOG_SALES_TO_ITEM
+    left_table: CATALOG_SALES
+    right_table: ITEM
+    relationship_columns:
+      - left_column: CS_ITEM_SK
+        right_column: I_ITEM_SK
+  - name: CATALOG_SALES_TO_PROMOTION
+    left_table: CATALOG_SALES
+    right_table: PROMOTION
+    relationship_columns:
+      - left_column: CS_PROMO_SK
+        right_column: P_PROMO_SK
+  - name: CATALOG_SALES_TO_SHIP_MODE
+    left_table: CATALOG_SALES
+    right_table: SHIP_MODE
+    relationship_columns:
+      - left_column: CS_SHIP_MODE_SK
+        right_column: SM_SHIP_MODE_SK
+  - name: CATALOG_SALES_TO_TIME_DIM
+    left_table: CATALOG_SALES
+    right_table: TIME_DIM
+    relationship_columns:
+      - left_column: CS_SOLD_TIME_SK
+        right_column: T_TIME_SK
+  - name: CATALOG_SALES_TO_WAREHOUSE
+    left_table: CATALOG_SALES
+    right_table: WAREHOUSE
+    relationship_columns:
+      - left_column: CS_WAREHOUSE_SK
+        right_column: W_WAREHOUSE_SK
+  - name: CUSTOMER_TO_DATE_DIM
+    left_table: CUSTOMER
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: C_FIRST_SALES_DATE_SK
+        right_column: D_DATE_SK
+  - name: CUSTOMER_TO_DATE_DIM_2
+    left_table: CUSTOMER
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: C_FIRST_SHIPTO_DATE_SK
+        right_column: D_DATE_SK
+  - name: HOUSEHOLD_DEMOGRAPHICS_TO_INCOME_BAND
+    left_table: HOUSEHOLD_DEMOGRAPHICS
+    right_table: INCOME_BAND
+    relationship_columns:
+      - left_column: HD_INCOME_BAND_SK
+        right_column: IB_INCOME_BAND_SK
+  - name: PROMOTION_TO_DATE_DIM
+    left_table: PROMOTION
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: P_END_DATE_SK
+        right_column: D_DATE_SK
+  - name: PROMOTION_TO_DATE_DIM_2
+    left_table: PROMOTION
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: P_START_DATE_SK
+        right_column: D_DATE_SK
+  - name: PROMOTION_TO_ITEM
+    left_table: PROMOTION
+    right_table: ITEM
+    relationship_columns:
+      - left_column: P_ITEM_SK
+        right_column: I_ITEM_SK
+  - name: STORE_SALES_TO_CUSTOMER
+    left_table: STORE_SALES
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: SS_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: STORE_SALES_TO_CUSTOMER_ADDRESS
+    left_table: STORE_SALES
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: SS_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: STORE_SALES_TO_CUSTOMER_DEMOGRAPHICS
+    left_table: STORE_SALES
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: SS_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: STORE_SALES_TO_DATE_DIM
+    left_table: STORE_SALES
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: SS_SOLD_DATE_SK
+        right_column: D_DATE_SK
+  - name: STORE_SALES_TO_HOUSEHOLD_DEMOGRAPHICS
+    left_table: STORE_SALES
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: SS_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: STORE_SALES_TO_ITEM
+    left_table: STORE_SALES
+    right_table: ITEM
+    relationship_columns:
+      - left_column: SS_ITEM_SK
+        right_column: I_ITEM_SK
+  - name: STORE_SALES_TO_PROMOTION
+    left_table: STORE_SALES
+    right_table: PROMOTION
+    relationship_columns:
+      - left_column: SS_PROMO_SK
+        right_column: P_PROMO_SK
+  - name: STORE_SALES_TO_STORE
+    left_table: STORE_SALES
+    right_table: STORE
+    relationship_columns:
+      - left_column: SS_STORE_SK
+        right_column: S_STORE_SK
+  - name: STORE_SALES_TO_STORE_RETURNS
+    left_table: STORE_SALES
+    right_table: STORE_RETURNS
+    relationship_columns:
+      - left_column: SS_ITEM_SK
+        right_column: SR_ITEM_SK
+      - left_column: SS_TICKET_NUMBER
+        right_column: SR_TICKET_NUMBER
+  - name: STORE_SALES_TO_TIME_DIM
+    left_table: STORE_SALES
+    right_table: TIME_DIM
+    relationship_columns:
+      - left_column: SS_SOLD_TIME_SK
+        right_column: T_TIME_SK
+  - name: WEB_SALES_TO_CUSTOMER
+    left_table: WEB_SALES
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: WS_BILL_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: WEB_SALES_TO_CUSTOMER_ADDRESS
+    left_table: WEB_SALES
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: WS_BILL_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: WEB_SALES_TO_CUSTOMER_DEMOGRAPHICS
+    left_table: WEB_SALES
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WS_BILL_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: WEB_SALES_TO_DATE_DIM
+    left_table: WEB_SALES
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: WS_SOLD_DATE_SK
+        right_column: D_DATE_SK
+  - name: WEB_SALES_TO_DATE_DIM_2
+    left_table: WEB_SALES
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: WS_SHIP_DATE_SK
+        right_column: D_DATE_SK
+  - name: WEB_SALES_TO_HOUSEHOLD_DEMOGRAPHICS
+    left_table: WEB_SALES
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WS_BILL_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: WEB_SALES_TO_ITEM
+    left_table: WEB_SALES
+    right_table: ITEM
+    relationship_columns:
+      - left_column: WS_ITEM_SK
+        right_column: I_ITEM_SK
+  - name: WEB_SALES_TO_PROMOTION
+    left_table: WEB_SALES
+    right_table: PROMOTION
+    relationship_columns:
+      - left_column: WS_PROMO_SK
+        right_column: P_PROMO_SK
+  - name: WEB_SALES_TO_SHIP_MODE
+    left_table: WEB_SALES
+    right_table: SHIP_MODE
+    relationship_columns:
+      - left_column: WS_SHIP_MODE_SK
+        right_column: SM_SHIP_MODE_SK
+  - name: WEB_SALES_TO_TIME_DIM
+    left_table: WEB_SALES
+    right_table: TIME_DIM
+    relationship_columns:
+      - left_column: WS_SOLD_TIME_SK
+        right_column: T_TIME_SK
+  - name: WEB_SALES_TO_WAREHOUSE
+    left_table: WEB_SALES
+    right_table: WAREHOUSE
+    relationship_columns:
+      - left_column: WS_WAREHOUSE_SK
+        right_column: W_WAREHOUSE_SK
+  - name: WEB_SALES_TO_WEB_PAGE
+    left_table: WEB_SALES
+    right_table: WEB_PAGE
+    relationship_columns:
+      - left_column: WS_WEB_PAGE_SK
+        right_column: WP_WEB_PAGE_SK
+  - name: WEB_SALES_TO_WEB_RETURNS
+    left_table: WEB_SALES
+    right_table: WEB_RETURNS
+    relationship_columns:
+      - left_column: WS_ITEM_SK
+        right_column: WR_ITEM_SK
+      - left_column: WS_ORDER_NUMBER
+        right_column: WR_ORDER_NUMBER
+  - name: WEB_SALES_TO_WEB_SITE
+    left_table: WEB_SALES
+    right_table: WEB_SITE
+    relationship_columns:
+      - left_column: WS_WEB_SITE_SK
+        right_column: WEB_SITE_SK
+  - name: CATALOG_RETURNS_TO_CUSTOMER_2
+    left_table: CATALOG_RETURNS
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: CR_REFUNDED_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: CATALOG_RETURNS_TO_CUSTOMER_ADDRESS_2
+    left_table: CATALOG_RETURNS
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: CR_REFUNDED_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: CATALOG_RETURNS_TO_CUSTOMER_DEMOGRAPHICS_2
+    left_table: CATALOG_RETURNS
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CR_RETURNING_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: CATALOG_RETURNS_TO_HOUSEHOLD_DEMOGRAPHICS_2
+    left_table: CATALOG_RETURNS
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: CR_RETURNING_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: CUSTOMER_TO_CUSTOMER_ADDRESS
+    left_table: CUSTOMER
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: C_CURRENT_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: CUSTOMER_TO_CUSTOMER_DEMOGRAPHICS
+    left_table: CUSTOMER
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: C_CURRENT_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: CUSTOMER_TO_HOUSEHOLD_DEMOGRAPHICS
+    left_table: CUSTOMER
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: C_CURRENT_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: STORE_TO_DATE_DIM
+    left_table: STORE
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: S_CLOSED_DATE_SK
+        right_column: D_DATE_SK
+  - name: STORE_RETURNS_TO_CUSTOMER
+    left_table: STORE_RETURNS
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: SR_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: STORE_RETURNS_TO_CUSTOMER_ADDRESS
+    left_table: STORE_RETURNS
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: SR_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: STORE_RETURNS_TO_CUSTOMER_DEMOGRAPHICS
+    left_table: STORE_RETURNS
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: SR_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: STORE_RETURNS_TO_DATE_DIM
+    left_table: STORE_RETURNS
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: SR_RETURNED_DATE_SK
+        right_column: D_DATE_SK
+  - name: STORE_RETURNS_TO_HOUSEHOLD_DEMOGRAPHICS
+    left_table: STORE_RETURNS
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: SR_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: STORE_RETURNS_TO_ITEM
+    left_table: STORE_RETURNS
+    right_table: ITEM
+    relationship_columns:
+      - left_column: SR_ITEM_SK
+        right_column: I_ITEM_SK
+  - name: STORE_RETURNS_TO_REASON
+    left_table: STORE_RETURNS
+    right_table: REASON
+    relationship_columns:
+      - left_column: SR_REASON_SK
+        right_column: R_REASON_SK
+  - name: STORE_RETURNS_TO_STORE
+    left_table: STORE_RETURNS
+    right_table: STORE
+    relationship_columns:
+      - left_column: SR_STORE_SK
+        right_column: S_STORE_SK
+  - name: STORE_RETURNS_TO_TIME_DIM
+    left_table: STORE_RETURNS
+    right_table: TIME_DIM
+    relationship_columns:
+      - left_column: SR_RETURN_TIME_SK
+        right_column: T_TIME_SK
+  - name: WEB_PAGE_TO_CUSTOMER
+    left_table: WEB_PAGE
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: WP_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: WEB_PAGE_TO_DATE_DIM
+    left_table: WEB_PAGE
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: WP_ACCESS_DATE_SK
+        right_column: D_DATE_SK
+  - name: WEB_PAGE_TO_DATE_DIM_2
+    left_table: WEB_PAGE
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: WP_CREATION_DATE_SK
+        right_column: D_DATE_SK
+  - name: WEB_RETURNS_TO_CUSTOMER
+    left_table: WEB_RETURNS
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: WR_RETURNING_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: WEB_RETURNS_TO_CUSTOMER_2
+    left_table: WEB_RETURNS
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: WR_REFUNDED_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: WEB_RETURNS_TO_CUSTOMER_ADDRESS
+    left_table: WEB_RETURNS
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: WR_RETURNING_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: WEB_RETURNS_TO_CUSTOMER_ADDRESS_2
+    left_table: WEB_RETURNS
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: WR_REFUNDED_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: WEB_RETURNS_TO_CUSTOMER_DEMOGRAPHICS
+    left_table: WEB_RETURNS
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WR_REFUNDED_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: WEB_RETURNS_TO_CUSTOMER_DEMOGRAPHICS_2
+    left_table: WEB_RETURNS
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WR_RETURNING_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: WEB_RETURNS_TO_DATE_DIM
+    left_table: WEB_RETURNS
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: WR_RETURNED_DATE_SK
+        right_column: D_DATE_SK
+  - name: WEB_RETURNS_TO_HOUSEHOLD_DEMOGRAPHICS
+    left_table: WEB_RETURNS
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WR_REFUNDED_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: WEB_RETURNS_TO_HOUSEHOLD_DEMOGRAPHICS_2
+    left_table: WEB_RETURNS
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WR_RETURNING_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: WEB_RETURNS_TO_ITEM
+    left_table: WEB_RETURNS
+    right_table: ITEM
+    relationship_columns:
+      - left_column: WR_ITEM_SK
+        right_column: I_ITEM_SK
+  - name: WEB_RETURNS_TO_REASON
+    left_table: WEB_RETURNS
+    right_table: REASON
+    relationship_columns:
+      - left_column: WR_REASON_SK
+        right_column: R_REASON_SK
+  - name: WEB_RETURNS_TO_TIME_DIM
+    left_table: WEB_RETURNS
+    right_table: TIME_DIM
+    relationship_columns:
+      - left_column: WR_RETURNED_TIME_SK
+        right_column: T_TIME_SK
+  - name: WEB_RETURNS_TO_WEB_PAGE
+    left_table: WEB_RETURNS
+    right_table: WEB_PAGE
+    relationship_columns:
+      - left_column: WR_WEB_PAGE_SK
+        right_column: WP_WEB_PAGE_SK
+  - name: WEB_SALES_TO_CUSTOMER_2
+    left_table: WEB_SALES
+    right_table: CUSTOMER
+    relationship_columns:
+      - left_column: WS_SHIP_CUSTOMER_SK
+        right_column: C_CUSTOMER_SK
+  - name: WEB_SALES_TO_CUSTOMER_ADDRESS_2
+    left_table: WEB_SALES
+    right_table: CUSTOMER_ADDRESS
+    relationship_columns:
+      - left_column: WS_SHIP_ADDR_SK
+        right_column: CA_ADDRESS_SK
+  - name: WEB_SALES_TO_CUSTOMER_DEMOGRAPHICS_2
+    left_table: WEB_SALES
+    right_table: CUSTOMER_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WS_SHIP_CDEMO_SK
+        right_column: CD_DEMO_SK
+  - name: WEB_SALES_TO_HOUSEHOLD_DEMOGRAPHICS_2
+    left_table: WEB_SALES
+    right_table: HOUSEHOLD_DEMOGRAPHICS
+    relationship_columns:
+      - left_column: WS_SHIP_HDEMO_SK
+        right_column: HD_DEMO_SK
+  - name: WEB_SITE_TO_DATE_DIM
+    left_table: WEB_SITE
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: WEB_CLOSE_DATE_SK
+        right_column: D_DATE_SK
+  - name: WEB_SITE_TO_DATE_DIM_2
+    left_table: WEB_SITE
+    right_table: DATE_DIM
+    relationship_columns:
+      - left_column: WEB_OPEN_DATE_SK
+        right_column: D_DATE_SK

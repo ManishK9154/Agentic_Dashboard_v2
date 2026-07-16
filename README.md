@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Agentic TPC-DS Dashboard
 
 Natural-language query in, self-healing dashboard out. Built on DuckDB +

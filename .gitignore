@@ -1,6 +1,7 @@
 # secrets
 .env
 .streamlit/secrets.toml
+tutorial.md
 
 # generated data
 data/*.duckdb

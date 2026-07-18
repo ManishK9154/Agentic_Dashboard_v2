@@ -1,3 +1,5 @@
+# Agentic TPC-DS Dashboard
+
 Natural-language query in, self-healing dashboard out. Built on DuckDB +
 TPC-DS, with an OpenAI-based orchestrator that plans the dashboard and
 recovers from failures, and a local Ollama model that filters the semantic
